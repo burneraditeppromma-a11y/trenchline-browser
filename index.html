@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#151d24">
-<title>Trenchline — WW1 to WW2 Grid Command · Build 2026.12.29.2</title>
+<title>Trenchline — WW1 to WW2 Grid Command · Build 2026.12.29.5</title>
 <style>
 :root{--bg:#11191e;--panel:#1b272d;--panel2:#223139;--line:#35454d;--text:#e9eee9;--muted:#9aabae;--gold:#dfb66a;--blue:#6db7d4;--red:#d77e75;--green:#8ebc8d;--shadow:0 12px 32px #0006;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text)}button{font:inherit;color:inherit;border:1px solid var(--line);background:#293940;border-radius:9px;padding:9px 11px;cursor:pointer;transition:background .12s,border-color .12s,transform .12s}button:hover{background:#344850;border-color:#58717c}button:active{transform:translateY(1px)}button:disabled{opacity:.38;cursor:not-allowed;transform:none}.primary{background:#3a5961;border-color:#527780}.gold{background:#655033;border-color:#927347}.danger{background:#563b3b;border-color:#87524e}.small{padding:6px 8px;font-size:12px}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}
@@ -151,7 +151,7 @@
     </header>
     <nav class="menu-nav"><button data-menu-tab="campaigns" class="active">Campaigns</button><button data-menu-tab="research">Research</button><button data-menu-tab="saves">Manual saves</button><button data-menu-tab="multiplayer">Browser multiplayer</button></nav>
     <main id="menuContent" class="menu-content"></main>
-    <footer class="menu-note">Manual progression only. Save slots store tech credits, researched technology, deployment budget upgrades and campaign completion. They never store battlefield positions, active units, mission money or the current turn.<div class="build-stamp">GAME BUILD <b>2026.12.29.2</b> · MULTIPLAYER PROTOCOL <b>5</b></div></footer>
+    <footer class="menu-note">Manual progression only. Save slots store tech credits, researched technology, deployment budget upgrades and campaign completion. They never store battlefield positions, active units, mission money or the current turn.<div class="build-stamp">GAME BUILD <b>2026.12.29.5</b> · MULTIPLAYER PROTOCOL <b>8</b></div></footer>
   </div>
 </div>
 <div id="gameShell" class="hidden">
@@ -178,7 +178,7 @@
       <section class="card log-card"><div class="card-head"><h3>FIELD REPORT</h3><button class="small" id="clearLogBtn">Clear</button></div><div class="log" id="log"></div></section>
     </aside>
   </main>
-  <footer class="footerbar"><span>BUILD 2026.12.29.2 · MP PROTOCOL 5</span><span id="statusText">Awaiting orders</span></footer>
+  <footer class="footerbar"><span>BUILD 2026.12.29.5 · MP PROTOCOL 8</span><span id="statusText">Awaiting orders</span></footer>
 </div>
 <div class="overlay" id="modalOverlay"><div class="modal" id="modalContent"></div></div>
 <div class="toast" id="toast"></div>
@@ -293,10 +293,12 @@ const CAMPAIGNS=[
 const supplyKeys=['rifle','grenade','belt','he','ap','tank','at','at_rifle','fuel'];
 const SUPPLY_NAMES={rifle:'Rifle rounds',grenade:'Grenades',belt:'MG rounds',he:'HE shells',ap:'AP shells',tank:'Tank shells',at:'AT shells',at_rifle:'AT rifle rounds',fuel:'Fuel'};
 let profile=freshProfile(),state=null,selected=null,selectedBuilding=null,activeWeapon=null,mode='move',localLogClearAt=0,camera={x:0,y:0,tile:42},canvasW=0,canvasH=0,dpr=1,drag=null,pointers=new Map(),pinchStart=null,toastTimer=null,animations=[],animationFrame=0,menuTab='campaigns',deploySelectedType=null;
-const GAME_BUILD_VERSION='2026.12.29.2';
-const MP_PROTOCOL_VERSION=5;
-const net={active:false,host:false,playerId:null,hostId:null,roomCode:null,playerName:'Commander',players:[],cursor:0,snapshotVersion:0,phaseEpoch:0,pollTimer:null,polling:false,executingPlayerId:null,commandQueue:[],processingCommand:false,pendingAllReadyPhase:null,readyQueuedByPlayer:{},ambushChainActive:false,ambushChainStartedAt:0,outboundQueue:Promise.resolve(),snapshotTimer:null,applyingSnapshot:false,localReady:false,gameStarted:false,rewardedMissionId:null,peer:null,hostConn:null,connectionsByPlayer:{},playerToken:null,connectionStatus:'Offline',watchdogTimer:null,lastHostPacketAt:0,lastSyncRequestAt:0,lastHeartbeatSentAt:0,lastReadySentAt:0,pendingCommands:{},nextCommandId:1,lastSnapshotAppliedAt:0,lastCommandAckAt:0,volleyStartedAt:0,volleyCompletion:null,enemyTurnGeneration:0,enemyTurnHeartbeat:0,enemyTurnCursor:0,enemyTurnCurrentUnitId:null};
+const GAME_BUILD_VERSION='2026.12.29.5';
+const MP_PROTOCOL_VERSION=8;
+const net={active:false,host:false,playerId:null,hostId:null,roomCode:null,playerName:'Commander',players:[],cursor:0,snapshotVersion:0,phaseEpoch:0,pollTimer:null,polling:false,executingPlayerId:null,commandQueue:[],processingCommand:false,pendingAllReadyPhase:null,readyQueuedByPlayer:{},ambushChainActive:false,ambushChainStartedAt:0,outboundQueue:Promise.resolve(),snapshotTimer:null,applyingSnapshot:false,localReady:false,gameStarted:false,rewardedMissionId:null,peer:null,hostConn:null,connectionsByPlayer:{},playerToken:null,connectionStatus:'Offline',watchdogTimer:null,lastHostPacketAt:0,lastSyncRequestAt:0,lastHeartbeatSentAt:0,lastReadySentAt:0,pendingCommands:{},nextCommandId:1,lastSnapshotAppliedAt:0,lastCommandAckAt:0,volleyStartedAt:0,volleyCompletion:null,enemyTurnGeneration:0,enemyTurnHeartbeat:0,enemyTurnCursor:0,enemyTurnCurrentUnitId:null,stats:{tx:0,rx:0,txFailed:0,snapshotTx:0,snapshotRx:0,lastTxAt:0,lastRxAt:0,lastAckAt:0},chunkCounter:0,incomingChunks:{},processedRequests:{},activeRequestKey:null};
 const MP_COLORS=['#d9b43a','#929eaa','#63a874','#b66e9e'],MP_COLOR_NAMES=['Yellow','Grey','Green','Purple'];
+const MP_ICE_CONFIG={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}],sdpSemantics:'unified-plan'};
+function makeMultiplayerPeer(id){return new window.Peer(id||undefined,{debug:2,config:MP_ICE_CONFIG});}
 function activePlayerId(){return net.executingPlayerId||net.playerId||net.hostId||'P1';}
 function playerById(id){return net.players.find(p=>p.id===id)||null;}
 function playerColor(id){return playerById(id)?.color||MP_COLORS[0];}
@@ -319,12 +321,92 @@ function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&'
 function roomPeerId(code){return `trenchline${String(code).toLowerCase()}`;}
 function makeRoomCode(){const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';if(window.crypto?.getRandomValues){const bytes=new Uint8Array(8);window.crypto.getRandomValues(bytes);return Array.from(bytes,b=>alphabet[b%alphabet.length]).join('');}return Array.from({length:8},()=>alphabet[Math.floor(Math.random()*alphabet.length)]).join('');}
 function makePlayerToken(code){const key=`trenchline_mp_token_${code}`;try{let token=localStorage.getItem(key);if(!token){token=(crypto.randomUUID?.()||`${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`);localStorage.setItem(key,token);}return token;}catch(e){return crypto.randomUUID?.()||`${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`;}}
-function peerSend(conn,packet){if(!conn||!conn.open)return false;try{conn.send(packet);return true;}catch(e){console.warn('Peer message failed',e);return false;}}
-function broadcastPeer(packet,except=null){Object.values(net.connectionsByPlayer||{}).forEach(conn=>{if(conn!==except)peerSend(conn,packet);});}
+function rawPeerSend(conn,packet){
+ if(!conn||!conn.open||(conn.dataChannel&&conn.dataChannel.readyState!=='open')){if(net.stats)net.stats.txFailed++;return false;}
+ try{conn.send(packet);if(net.stats){net.stats.tx++;net.stats.lastTxAt=Date.now();}return true;}catch(e){if(net.stats)net.stats.txFailed++;console.warn('Peer message failed',e);return false;}
+}
+function peerSend(conn,packet){
+ let encoded,bytes;try{encoded=JSON.stringify(packet);bytes=new TextEncoder().encode(encoded);}catch(e){console.error('Network packet could not be serialized',e);return false;}
+ // Measure UTF-8 bytes, not JS characters. Frame boundaries may otherwise split Unicode surrogate pairs.
+ const frameBytes=6000;
+ if(bytes.length>frameBytes){
+  const id=`${Date.now().toString(36)}-${(++net.chunkCounter).toString(36)}`,total=Math.ceil(bytes.length/frameBytes);
+  if(total>512){console.error('Multiplayer packet exceeds safe chunk limit',bytes.length);return false;}
+  for(let i=0;i<total;i++){
+   const segment=bytes.subarray(i*frameBytes,Math.min((i+1)*frameBytes,bytes.length));
+   let binary='';for(let j=0;j<segment.length;j++)binary+=String.fromCharCode(segment[j]);
+   const frame={type:'trenchline-chunk',encoding:'base64-utf8',buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION,id,index:i,total,data:btoa(binary)};
+   if(!rawPeerSend(conn,frame))return false;
+  }
+  return true;
+ }
+ return rawPeerSend(conn,packet);
+}
+function receivePeerFrame(conn,packet,dispatch){
+ if(!packet||packet.type!=='trenchline-chunk'){dispatch(packet);return;}
+ const total=Number(packet.total),index=Number(packet.index);
+ if(packet.encoding!=='base64-utf8'||!packet.id||!Number.isInteger(total)||total<1||total>512||!Number.isInteger(index)||index<0||index>=total||typeof packet.data!=='string')return;
+ let part;try{const binary=atob(packet.data);part=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)part[i]=binary.charCodeAt(i);}catch(e){console.warn('Discarded invalid multiplayer frame',e);return;}
+ conn._tlChunks=conn._tlChunks||{};
+ let bucket=conn._tlChunks[packet.id];
+ if(!bucket){const keys=Object.keys(conn._tlChunks);if(keys.length>=6)delete conn._tlChunks[keys[0]];bucket=conn._tlChunks[packet.id]={total,parts:new Array(total),received:0,bytes:0,createdAt:Date.now()};}
+ if(bucket.total!==total)return;
+ if(bucket.parts[index]===undefined){bucket.parts[index]=part;bucket.received++;bucket.bytes+=part.length;}
+ if(bucket.bytes>3_200_000){delete conn._tlChunks[packet.id];console.warn('Discarded oversized multiplayer transfer');return;}
+ if(bucket.received===total){delete conn._tlChunks[packet.id];try{const joined=new Uint8Array(bucket.bytes);let offset=0;for(const chunk of bucket.parts){joined.set(chunk,offset);offset+=chunk.length;}dispatch(JSON.parse(new TextDecoder().decode(joined)));}catch(e){console.error('Could not reassemble multiplayer packet',e);}}
+ for(const [id,b] of Object.entries(conn._tlChunks)){if(Date.now()-b.createdAt>20000)delete conn._tlChunks[id];}
+}
+function broadcastPeer(packet,except=null){
+ let sent=0;
+ for(const [pid,conn] of Object.entries(net.connectionsByPlayer||{})){
+  if(conn!==except&&peerSend(conn,packet)){sent++;const p=playerById(pid);if(packet.version&&p)p.lastSnapshotSentVersion=packet.version;p&& (p.lastSnapshotSentAt=Date.now());}
+ }
+ return sent;
+}
+function peerLinkState(conn){const pc=conn?.peerConnection,dc=conn?.dataChannel;return {open:!!conn?.open,data:dc?.readyState||(conn?.open?'open':'pending'),ice:pc?.iceConnectionState||'unknown',connection:pc?.connectionState||'unknown',serialization:conn?.serialization||'unknown',reliable:!!conn?.reliable};}
+function peerLinkLabel(conn){const x=peerLinkState(conn);return `${x.open&&x.data==='open'?'DATA OPEN':'DATA '+x.data} · ICE ${x.ice} · ${x.serialization}${x.reliable?' reliable':''}`;}
+function attachPeerDiagnostics(conn,role){
+ const update=()=>{const label=peerLinkLabel(conn);if(role==='guest'&&net.active)updateConnectionStatus(label);if(role==='host'){const p=playerById(conn._tlPlayerId);if(p)p.linkState=label;if(state?.multiplayer)renderNetworkTurnStatus();}};
+ conn.on('open',update);conn.on('close',update);conn.on('error',update);
+ const pc=conn.peerConnection;if(pc)['connectionstatechange','iceconnectionstatechange','icegatheringstatechange'].forEach(ev=>pc.addEventListener?.(ev,update));
+ update();
+}
+function makeSnapshotPacket(reason='state-change'){
+ if(!net.host||!state)return null;
+ if(!net.snapshotVersion)net.snapshotVersion=1;
+ return {type:'snapshot',buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION,version:net.snapshotVersion,epoch:net.phaseEpoch||0,reason,serverTime:Date.now(),players:net.players.map(p=>({...p,token:undefined})),snapshot:{state}};
+}
+function publishNetworkSnapshot(reason='state-change',targetConn=null){
+ if(!net.active||!net.host||!state)return 0;
+ net.snapshotVersion=(net.snapshotVersion||0)+1;
+ const packet=makeSnapshotPacket(reason);
+ const sent=targetConn?(peerSend(targetConn,packet)?1:0):broadcastPeer(packet);
+ if(net.stats)net.stats.snapshotTx+=sent;
+ return sent;
+}
+function resendCurrentSnapshot(conn,reason='snapshot-retry'){
+ if(!net.active||!net.host||!state||!conn?.open)return false;
+ if(!net.snapshotVersion)net.snapshotVersion=1;
+ const packet=makeSnapshotPacket(reason);
+ const sent=peerSend(conn,packet);
+ if(sent&&net.stats)net.stats.snapshotTx++;
+ if(sent){const p=playerById(conn._tlPlayerId);if(p){p.lastSnapshotSentVersion=packet.version;p.lastSnapshotSentAt=Date.now();}}
+ return sent;
+}
 function broadcastRoster(){if(!net.host)return;const roster=net.players.map(p=>({...p,token:undefined}));broadcastPeer({type:'roster',players:roster});if(menuTab==='multiplayer'&&!state)renderMultiplayerMenu();if(state?.multiplayer)renderNetworkTurnStatus();}
-function phaseSyncPacket(reason='phase-change'){if(!net.host||!state)return null;net.snapshotVersion++;return {type:'phase-sync',buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION,epoch:net.phaseEpoch,version:net.snapshotVersion,phase:state.phase,turn:state.turn,reason,players:net.players.map(p=>({...p,token:undefined})),snapshot:{state}};}
-function broadcastPhaseSync(reason='phase-change'){if(!net.active||!net.host||!state)return;net.phaseEpoch=(net.phaseEpoch||0)+1;const packet=phaseSyncPacket(reason);if(packet)broadcastPeer(packet);}
-function sendPhaseSync(conn,reason='resync'){if(!net.active||!net.host||!state||!conn)return;const packet=phaseSyncPacket(reason);if(packet)peerSend(conn,packet);}
+function phaseSyncPacket(reason='phase-change'){
+ if(!net.host||!state)return null;
+ net.snapshotVersion=(net.snapshotVersion||0)+1;
+ return {type:'phase-sync',buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION,epoch:net.phaseEpoch||0,version:net.snapshotVersion,phase:state.phase,turn:state.turn,reason,serverTime:Date.now(),players:net.players.map(p=>({...p,token:undefined})),snapshot:{state}};
+}
+function broadcastPhaseSync(reason='phase-change'){
+ if(!net.active||!net.host||!state)return;
+ net.phaseEpoch=(net.phaseEpoch||0)+1;const packet=phaseSyncPacket(reason);if(packet)broadcastPeer(packet);
+}
+function sendPhaseSync(conn,reason='resync'){
+ if(!net.active||!net.host||!state||!conn)return;
+ const packet=phaseSyncPacket(reason);if(packet)peerSend(conn,packet);
+}
 function updateConnectionStatus(message){net.connectionStatus=message;const el=$('mpConnectionStatus');if(el)el.textContent=message;}
 function startNetworkWatchdog(){
  if(net.watchdogTimer)clearInterval(net.watchdogTimer);
@@ -333,126 +415,194 @@ function startNetworkWatchdog(){
   const now=Date.now();
   if(net.host){
    if(!state?.multiplayer)return;
-   // A sleeping/backgrounded phone must not hold the ready barrier indefinitely. Guests send sync heartbeats while active.
-   const stalePlayers=net.players.filter(p=>p.id!==net.playerId&&p.connected&&p.lastSeen&&now-p.lastSeen>20000);
-   if(stalePlayers.length){for(const stale of stalePlayers){stale.connected=false;stale.ready=true;delete net.readyQueuedByPlayer[stale.id];net.commandQueue=net.commandQueue.filter(ev=>ev.playerId!==stale.id||ev.type!=='ready');const c=net.connectionsByPlayer[stale.id];delete net.connectionsByPlayer[stale.id];try{c?.close();}catch{}log(`${stale.name} was marked disconnected after losing contact. Their units remain on the field.`, 'warn');}broadcastRoster();if(state.phase==='deploy'||state.phase==='player'){const connected=net.players.filter(p=>p.connected);if(connected.length&&connected.every(p=>p.ready)){net.pendingAllReadyPhase=state.phase;maybeCompleteReadyPhase();}}}
-   // Recover an interrupted projectile/animation callback. A normal volley lasts well under two seconds.
-   if(state.volleyBusy&&net.volleyStartedAt&&now-net.volleyStartedAt>12000){
-    const finish=net.volleyCompletion;net.volleyCompletion=null;net.volleyStartedAt=0;
-    state.volleyBusy=false;state.volleyToken=(state.volleyToken||0)+1;
-    log('A stalled firing sequence was safely cleared so the match could continue.','warn');
-    try{finish?.();}catch(e){console.warn('Volley recovery callback failed',e);}
-    renderAll();draw();
+   const stalePlayers=net.players.filter(p=>p.id!==net.playerId&&p.connected&&p.lastSeen&&now-p.lastSeen>22000);
+   if(stalePlayers.length){
+    for(const stale of stalePlayers){stale.connected=false;stale.ready=true;delete net.readyQueuedByPlayer[stale.id];net.commandQueue=net.commandQueue.filter(ev=>ev.playerId!==stale.id||ev.type!=='ready');const c=net.connectionsByPlayer[stale.id];delete net.connectionsByPlayer[stale.id];try{c?.close();}catch{}log(`${stale.name} was marked disconnected after losing contact. Their units remain on the field.`,'warn');}
+    broadcastRoster();publishNetworkSnapshot('player-disconnected');
+    if(['deploy','player'].includes(state.phase)){const connected=net.players.filter(p=>p.connected);if(connected.length&&connected.every(p=>p.ready)){net.pendingAllReadyPhase=state.phase;maybeCompleteReadyPhase();}}
    }
-   // A rejected/missing ambush callback must never hold the whole allied phase hostage.
-   if(net.ambushChainActive&&!state.volleyBusy&&net.ambushChainStartedAt&&now-net.ambushChainStartedAt>18000){
-    net.ambushChainActive=false;net.ambushChainStartedAt=0;
-    log('An interrupted ambush sequence was cleared.','warn');
-   }
+   // Delivery is not considered complete until each guest confirms it applied a full state snapshot.
+   if(net.snapshotVersion){for(const p of net.players){if(p.id===net.playerId||!p.connected)continue;const acknowledged=Number(p.lastSnapshotAckVersion)||0;const due=!p.lastSnapshotSentAt||now-p.lastSnapshotSentAt>1800;if(acknowledged<net.snapshotVersion&&due){const c=net.connectionsByPlayer[p.id];if(c?.open)resendCurrentSnapshot(c,'unacknowledged-snapshot-retry');}}}
+   if(state.volleyBusy&&net.volleyStartedAt&&now-net.volleyStartedAt>12000){const finish=net.volleyCompletion;net.volleyCompletion=null;net.volleyStartedAt=0;state.volleyBusy=false;state.volleyToken=(state.volleyToken||0)+1;log('A stalled firing sequence was safely cleared so the match could continue.','warn');try{finish?.();}catch(e){console.warn('Volley recovery callback failed',e);}renderAll();draw();publishNetworkSnapshot('volley-recovered');}
+   if(net.ambushChainActive&&!state.volleyBusy&&net.ambushChainStartedAt&&now-net.ambushChainStartedAt>18000){net.ambushChainActive=false;net.ambushChainStartedAt=0;log('An interrupted ambush sequence was cleared.','warn');if(net.commandQueue.length)setTimeout(processNetworkCommands,50);else maybeCompleteReadyPhase();}
    if(net.commandQueue.length&&!net.processingCommand&&!state.volleyBusy&&!net.ambushChainActive)processNetworkCommands();
    if(net.pendingAllReadyPhase&&net.pendingAllReadyPhase===state.phase&&!net.processingCommand&&!net.commandQueue.length&&!state.volleyBusy&&!net.ambushChainActive)maybeCompleteReadyPhase();
-   // If the enemy AI loses a delayed callback, restart its scheduler from the current authoritative state.
-   if(state.phase==='enemy'&&!state.volleyBusy&&net.enemyTurnHeartbeat&&now-net.enemyTurnHeartbeat>16000){
-    net.enemyTurnGeneration++;
-    net.enemyTurnHeartbeat=now;
-    log('Enemy AI scheduler recovered after an interrupted action.','warn');
-    enemyTurn(true);
-   }
-  }else if(net.hostConn?.open&&state?.multiplayer){
-   const pending=Object.entries(net.pendingCommands||{}).filter(([,v])=>now-(v.sentAt||now)>4500);
-   if(pending.length&&now-(net.lastSyncRequestAt||0)>2500){net.lastSyncRequestAt=now;peerSend(net.hostConn,{type:'request-sync'});updateConnectionStatus(`Waiting for host acknowledgement · ${pending.length} pending · requesting sync`);}
-   // Heartbeat runs even while the host is actively broadcasting snapshots.
-   if(now-(net.lastHeartbeatSentAt||0)>5000){net.lastHeartbeatSentAt=now;peerSend(net.hostConn,{type:'heartbeat'});}
+   if(state.phase==='enemy'&&!state.volleyBusy&&net.enemyTurnHeartbeat&&now-net.enemyTurnHeartbeat>16000){net.enemyTurnGeneration++;net.enemyTurnHeartbeat=now;log('Enemy AI scheduler recovered after an interrupted action.','warn');enemyTurn(true);}
+  }else if(net.hostConn?.open){
+   if(now-(net.lastHeartbeatSentAt||0)>4500){net.lastHeartbeatSentAt=now;peerSend(net.hostConn,{type:'heartbeat',buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION,clientTime:now});}
+   const pending=Object.entries(net.pendingCommands||{}).filter(([,v])=>now-(v.sentAt||now)>2500);
+   if(pending.length){for(const [requestId,item] of pending){if((item.tries||0)<4&&now-(item.lastRetryAt||0)>2500){if(peerSend(net.hostConn,item.packet)){item.tries=(item.tries||0)+1;item.lastRetryAt=now;}}}if(now-(net.lastSyncRequestAt||0)>2500){net.lastSyncRequestAt=now;peerSend(net.hostConn,{type:'request-sync',buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION});updateConnectionStatus(`Waiting for host acknowledgement · ${pending.length} pending · retrying safely`);}}
    const myPlayer=playerById(net.playerId);
-   if(net.localReady&&myPlayer&&!myPlayer.ready&&['deploy','player'].includes(state.phase)&&now-(net.lastReadySentAt||0)>2500){net.lastReadySentAt=now;peerSend(net.hostConn,{type:'ready',phase:state.phase});}
-   if(now-(net.lastHostPacketAt||0)>6500&&now-(net.lastSyncRequestAt||0)>4500){net.lastSyncRequestAt=now;peerSend(net.hostConn,{type:'request-sync'});updateConnectionStatus('Reconnecting to the latest battle state…');}
+   if(net.localReady&&myPlayer&&!myPlayer.ready&&['deploy','player'].includes(state?.phase)&&now-(net.lastReadySentAt||0)>2500){net.lastReadySentAt=now;peerSend(net.hostConn,{type:'ready',phase:state.phase,buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION});}
+   if(now-(net.lastHostPacketAt||0)>6500&&now-(net.lastSyncRequestAt||0)>4500){net.lastSyncRequestAt=now;peerSend(net.hostConn,{type:'request-sync',buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION});updateConnectionStatus('No recent host state · requesting resynchronization…');}
   }
- },750);
+ },650);
 }
 function playerCanAct(pid=activePlayerId()){if(!net.active)return true;const p=playerById(pid);if(!p)return false;if(!p.connected||p.ready||(pid===net.playerId&&net.localReady)){toast((p.ready||(pid===net.playerId&&net.localReady))?'You are ready. Wait for the other commanders.':'Your connection is offline. Rejoin the room.');return false;}return true;}
-function attachGuestConnection(conn){conn.on('data',packet=>handleGuestPeerPacket(packet));conn.on('close',()=>{if(net.hostConn===conn){const me=playerById(net.playerId);if(me){me.connected=false;me.ready=true;}updateConnectionStatus('Connection to host lost. Open Menu, leave the room, then rejoin with the same room code.');if(state?.multiplayer)renderAll();toast('Connection to the host was lost.');}});conn.on('error',e=>{console.warn('Guest connection error',e);updateConnectionStatus(`Connection error: ${e.message||e.type||'unknown error'}`);});}
-function attachHostConnection(conn){conn.on('data',packet=>handleHostPeerPacket(conn,packet));conn.on('close',()=>{const id=conn._tlPlayerId;if(!id)return;const p=playerById(id);if(p){delete net.connectionsByPlayer[id];delete net.readyQueuedByPlayer[id];net.commandQueue=net.commandQueue.filter(ev=>ev.playerId!==id||ev.type!=='ready');if(!net.gameStarted)net.players=net.players.filter(q=>q.id!==id);else{p.connected=false;p.ready=true;}broadcastRoster();if(state?.multiplayer){const connected=net.players.filter(q=>q.connected);if(connected.length&&connected.every(q=>q.ready)){net.pendingAllReadyPhase=state.phase==='deploy'?'deploy':state.phase==='player'?'player':null;maybeCompleteReadyPhase();}}}});conn.on('error',e=>console.warn('Host peer connection error',e));}
-function handleHostPeerPacket(conn,packet){if(!packet||typeof packet!=='object')return;
+function attachGuestConnection(conn){
+ attachPeerDiagnostics(conn,'guest');
+ conn.on('data',packet=>receivePeerFrame(conn,packet,handleGuestPeerPacket));
+ conn.on('close',()=>{if(net.hostConn===conn){const me=playerById(net.playerId);if(me){me.connected=false;me.ready=true;}updateConnectionStatus('Connection to host lost. Open Menu, leave the room, then rejoin with the same room code.');if(state?.multiplayer)renderAll();toast('Connection to the host was lost.');}});
+ conn.on('error',e=>{console.warn('Guest connection error',e);updateConnectionStatus(`Connection error: ${e.message||e.type||'unknown error'}`);});
+}
+function attachHostConnection(conn){
+ attachPeerDiagnostics(conn,'host');
+ conn.on('data',packet=>receivePeerFrame(conn,packet,p=>handleHostPeerPacket(conn,p)));
+ conn.on('close',()=>{const id=conn._tlPlayerId;if(!id)return;const p=playerById(id);if(p){delete net.connectionsByPlayer[id];delete net.readyQueuedByPlayer[id];net.commandQueue=net.commandQueue.filter(ev=>ev.playerId!==id||ev.type!=='ready');if(!net.gameStarted)net.players=net.players.filter(q=>q.id!==id);else{p.connected=false;p.ready=true;}broadcastRoster();if(state?.multiplayer){publishNetworkSnapshot('peer-closed');const connected=net.players.filter(q=>q.connected);if(connected.length&&connected.every(q=>q.ready)){net.pendingAllReadyPhase=state.phase==='deploy'?'deploy':state.phase==='player'?'player':null;maybeCompleteReadyPhase();}}}});
+ conn.on('error',e=>{console.warn('Host peer connection error',e);const p=playerById(conn._tlPlayerId);if(p)p.linkState=`ERROR ${e.message||e.type||'unknown'}`;});
+}
+function handleHostPeerPacket(conn,packet){
+ if(!packet||typeof packet!=='object')return;
+ if(net.stats){net.stats.rx++;net.stats.lastRxAt=Date.now();}
  if(packet.type==='join'){
   if(Number(packet.protocolVersion)!==MP_PROTOCOL_VERSION||packet.buildVersion!==GAME_BUILD_VERSION){peerSend(conn,{type:'reject',reason:`Version mismatch. Host is ${GAME_BUILD_VERSION} / protocol ${MP_PROTOCOL_VERSION}; reload the exact same latest game on every device and create a new room.`});conn.close();return;}
   const token=String(packet.token||'').slice(0,120),name=safeCommanderName(packet.name,'Guest');let player=net.players.find(p=>token&&p.token===token);
   if(net.gameStarted&&!player){peerSend(conn,{type:'reject',reason:'This mission has already started. New commanders cannot join mid-mission.'});conn.close();return;}
   if(player&&player.connected){peerSend(conn,{type:'reject',reason:'This commander is already connected.'});conn.close();return;}
-  if(!player){if(net.players.length>=4){peerSend(conn,{type:'reject',reason:'This room already has four commanders.'});conn.close();return;}const slot=[0,1,2,3].find(i=>!net.players.some(p=>p.slot===i));if(slot===undefined){peerSend(conn,{type:'reject',reason:'No player slot is available.'});conn.close();return;}player={id:`P${slot+1}`,name,slot,color:MP_COLORS[slot],host:false,connected:true,ready:false,profile:packet.profile||{},token,lastSeen:Date.now()};net.players.push(player);net.players.sort((a,b)=>a.slot-b.slot);}else{player.name=name;player.connected=true;player.ready=false;delete net.readyQueuedByPlayer[player.id];player.lastSeen=Date.now();player.profile=packet.profile||player.profile||{};}
+  if(!player){if(net.players.length>=4){peerSend(conn,{type:'reject',reason:'This room already has four commanders.'});conn.close();return;}const slot=[0,1,2,3].find(i=>!net.players.some(p=>p.slot===i));if(slot===undefined){peerSend(conn,{type:'reject',reason:'No player slot is available.'});conn.close();return;}player={id:`P${slot+1}`,name,slot,color:MP_COLORS[slot],host:false,connected:true,ready:false,profile:packet.profile||{},token,lastSeen:Date.now(),lastSnapshotAckVersion:0};net.players.push(player);net.players.sort((a,b)=>a.slot-b.slot);}
+  else{player.name=name;player.connected=true;player.ready=false;player.lastSeen=Date.now();player.profile=packet.profile||player.profile||{};player.lastSnapshotAckVersion=0;delete net.readyQueuedByPlayer[player.id];}
   conn._tlPlayerId=player.id;net.connectionsByPlayer[player.id]=conn;
   peerSend(conn,{type:'welcome',buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION,playerId:player.id,hostId:net.hostId,roomCode:net.roomCode,players:net.players.map(p=>({...p,token:undefined})),gameStarted:!!net.gameStarted});
-  if(net.gameStarted&&state){peerSend(conn,{type:'resume-mission',missionId:state.missionId,version:net.snapshotVersion,epoch:net.phaseEpoch||0,snapshot:{state}});}
+  if(net.gameStarted&&state){peerSend(conn,{type:'resume-mission',buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION,missionId:state.missionId,version:net.snapshotVersion,epoch:net.phaseEpoch||0,snapshot:{state},players:net.players.map(p=>({...p,token:undefined}))});player.lastSnapshotSentVersion=net.snapshotVersion;player.lastSnapshotSentAt=Date.now();}
   broadcastRoster();updateConnectionStatus(`${net.players.length}/4 commanders connected. Share the room code with your team.`);return;
  }
- const pid=conn._tlPlayerId;if(!pid)return;const player=playerById(pid);if(!player||!player.connected)return;player.lastSeen=Date.now();
- if(packet.type==='request-sync'){sendPhaseSync(conn,'guest-request');return;}
- if(packet.type==='mission-loaded'){if(state&&packet.missionId===state.missionId){player.missionLoaded=true;sendPhaseSync(conn,'mission-loaded-confirmed');}return;}
+ const pid=conn._tlPlayerId;if(!pid)return;
+ if(packet.buildVersion&&packet.buildVersion!==GAME_BUILD_VERSION||packet.protocolVersion&&Number(packet.protocolVersion)!==MP_PROTOCOL_VERSION){peerSend(conn,{type:'reject',reason:`Protocol mismatch · host ${GAME_BUILD_VERSION}/MP${MP_PROTOCOL_VERSION}. Reload the published game.`});return;}
+ const player=playerById(pid);if(!player||!player.connected)return;player.lastSeen=Date.now();
+ if(packet.type==='heartbeat'){
+  peerSend(conn,{type:'heartbeat-ack',buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION,version:net.snapshotVersion||0,epoch:net.phaseEpoch||0,phase:state?.phase||'lobby',turn:state?.turn||0,serverTime:Date.now()});
+  if(state&&player.lastSnapshotAckVersion<(net.snapshotVersion||0)&&Date.now()-(player.lastSnapshotSentAt||0)>1400)resendCurrentSnapshot(conn,'heartbeat-sync');
+  return;
+ }
+ if(packet.type==='snapshot-ack'){
+  const version=Number(packet.version)||0;
+  if(version>=(Number(player.lastSnapshotAckVersion)||0)&&version<=(net.snapshotVersion||0)){
+   player.lastSnapshotAckVersion=version;player.lastSnapshotAckAt=Date.now();player.lastSnapshotUnitCount=Number(packet.teamUnits)||0;player.lastSnapshotOwnUnitCount=Number(packet.ownUnits)||0;player.lastSnapshotPhase=packet.phase||'';player.lastSnapshotTurn=Number(packet.turn)||0;
+   if(net.stats)net.stats.lastAckAt=Date.now();
+   if(state?.multiplayer)renderNetworkTurnStatus();
+  }
+  if(state&&version<(net.snapshotVersion||0)&&Date.now()-(player.lastSnapshotSentAt||0)>1200)resendCurrentSnapshot(conn,'ack-behind-current');
+  return;
+ }
+ if(packet.type==='client-ready'){
+  player.clientReady=true;player.lastSeen=Date.now();
+  peerSend(conn,{type:'server-ready',buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION,playerId:pid,serverTime:Date.now()});
+  if(state)resendCurrentSnapshot(conn,'client-ready-sync');
+  return;
+ }
+ if(packet.type==='request-sync'){if(state)resendCurrentSnapshot(conn,'guest-request-sync');else sendPhaseSync(conn,'guest-lobby-sync');return;}
+ if(packet.type==='mission-loaded'){
+  if(state&&packet.missionId===state.missionId){player.missionLoaded=true;sendPhaseSync(conn,'mission-loaded-confirmed');resendCurrentSnapshot(conn,'mission-loaded-snapshot');}
+  return;
+ }
  if(packet.type==='command'){
-  if(!state||state.phase==='enemy'||player.ready){sendCommandResult(pid,packet.requestId,false,!state?'Mission is not active.':state.phase==='enemy'?'Enemy AI is acting.':'You are already ready for this phase.');return;}
-  net.commandQueue.push({type:'command',playerId:pid,requestId:String(packet.requestId||''),commandType:String(packet.commandType||''),payload:packet.payload||{}});processNetworkCommands();
- }else if(packet.type==='ready'){
-  if(!state){return;}
+  const requestId=String(packet.requestId||''),requestKey=`${pid}|${requestId}`;
+  if(net.processedRequests[requestKey]){const cached=net.processedRequests[requestKey];sendCommandResult(pid,requestId,cached.accepted,cached.reason);resendCurrentSnapshot(conn,'duplicate-command-sync');return;}
+  if(net.activeRequestKey===requestKey||net.commandQueue.some(ev=>ev.requestId===requestId&&ev.playerId===pid))return;
+  if(!state||state.phase==='enemy'||player.ready){sendCommandResult(pid,requestId,false,!state?'Mission is not active.':state.phase==='enemy'?'Enemy AI is acting.':'You are already ready for this phase.');if(state)resendCurrentSnapshot(conn,'command-rejected-sync');return;}
+  net.commandQueue.push({type:'command',playerId:pid,requestId,requestKey,commandType:String(packet.commandType||''),payload:packet.payload||{}});processNetworkCommands();return;
+ }
+ if(packet.type==='ready'){
+  if(!state)return;
   if(packet.phase!==state.phase||(state.phase!=='deploy'&&state.phase!=='player')){sendPhaseSync(conn,'stale-ready-request');return;}
   if(player.ready){sendPhaseSync(conn,'duplicate-ready-request');return;}
-  // Queue Ready behind all earlier orders from this player so a turn cannot advance past a command still in flight.
   if(net.readyQueuedByPlayer[pid]===packet.phase)return;
-  net.readyQueuedByPlayer[pid]=packet.phase;net.commandQueue.push({type:'ready',playerId:pid,phase:packet.phase});processNetworkCommands();
- }else if(packet.type==='profile'){
-  if(!net.gameStarted)player.profile=packet.profile||player.profile;broadcastRoster();
- }else if(packet.type==='leave'){
-  delete net.connectionsByPlayer[pid];delete net.readyQueuedByPlayer[pid];net.commandQueue=net.commandQueue.filter(ev=>ev.playerId!==pid||ev.type!=='ready');if(!net.gameStarted)net.players=net.players.filter(q=>q.id!==pid);else{player.connected=false;player.ready=true;}broadcastRoster();
+  net.readyQueuedByPlayer[pid]=packet.phase;net.commandQueue.push({type:'ready',playerId:pid,phase:packet.phase});processNetworkCommands();return;
+ }
+ if(packet.type==='profile'){if(!net.gameStarted)player.profile=packet.profile||player.profile;broadcastRoster();return;}
+ if(packet.type==='leave'){
+  delete net.connectionsByPlayer[pid];delete net.readyQueuedByPlayer[pid];net.commandQueue=net.commandQueue.filter(ev=>ev.playerId!==pid||ev.type!=='ready');
+  if(!net.gameStarted)net.players=net.players.filter(q=>q.id!==pid);else{player.connected=false;player.ready=true;}
+  broadcastRoster();if(state)publishNetworkSnapshot('player-left');
   if(state?.multiplayer&&(state.phase==='deploy'||state.phase==='player')){const connected=net.players.filter(q=>q.connected);if(connected.length&&connected.every(q=>q.ready)){net.pendingAllReadyPhase=state.phase;maybeCompleteReadyPhase();}}
  }
 }
-function handleGuestPeerPacket(packet){if(!packet||typeof packet!=='object')return;net.lastHostPacketAt=Date.now();
+function handleGuestPeerPacket(packet){
+ if(!packet||typeof packet!=='object')return;
+ net.lastHostPacketAt=Date.now();if(net.stats){net.stats.rx++;net.stats.lastRxAt=Date.now();}
+ if(packet.type==='heartbeat-ack'){
+  net.lastHeartbeatAckAt=Date.now();net.hostSnapshotVersion=Number(packet.version)||net.hostSnapshotVersion||0;
+  if(state?.multiplayer&&((net.hostSnapshotVersion>(net.snapshotVersion||0))||(Number(packet.epoch||0)>(net.phaseEpoch||0))||(packet.phase&&packet.phase!==state.phase)))peerSend(net.hostConn,{type:'request-sync',buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION});
+  return;
+ }
+ if(packet.type==='server-ready'){net.serverReadyAt=Date.now();updateConnectionStatus(`Room handshake confirmed · ${GAME_BUILD_VERSION} / MP${MP_PROTOCOL_VERSION}`);return;}
  if(packet.type==='reject'){toast(packet.reason||'The host rejected the connection.');updateConnectionStatus(packet.reason||'Room connection rejected.');if(net.peer&&!net.active)net.peer.destroy();return;}
  if(packet.type==='welcome'){
   if(Number(packet.protocolVersion)!==MP_PROTOCOL_VERSION||packet.buildVersion!==GAME_BUILD_VERSION){updateConnectionStatus(`Version mismatch · host ${packet.buildVersion||'unknown'} / protocol ${packet.protocolVersion||'unknown'}; this page ${GAME_BUILD_VERSION} / protocol ${MP_PROTOCOL_VERSION}.`);toast('Version mismatch. Refresh all devices and create a new room.');return;}
-  Object.assign(net,{active:true,host:false,playerId:packet.playerId,hostId:packet.hostId||'P1',roomCode:packet.roomCode,playerName:playerName(packet.playerId),players:packet.players||[],snapshotVersion:0,phaseEpoch:0,gameStarted:!!packet.gameStarted,localReady:false,commandQueue:[],processingCommand:false,pendingAllReadyPhase:null,readyQueuedByPlayer:{},ambushChainActive:false,rewardedMissionId:null,connectionStatus:'Connected',lastHostPacketAt:Date.now(),lastSyncRequestAt:0,lastHeartbeatSentAt:0,lastReadySentAt:0,pendingCommands:{},nextCommandId:1,lastSnapshotAppliedAt:0,lastCommandAckAt:0});
+  Object.assign(net,{active:true,host:false,playerId:packet.playerId,hostId:packet.hostId||'P1',roomCode:packet.roomCode,playerName:playerName(packet.playerId),players:packet.players||[],snapshotVersion:0,phaseEpoch:0,gameStarted:!!packet.gameStarted,localReady:false,commandQueue:[],processingCommand:false,pendingAllReadyPhase:null,readyQueuedByPlayer:{},ambushChainActive:false,rewardedMissionId:null,connectionStatus:'Connected',lastHostPacketAt:Date.now(),lastSyncRequestAt:0,lastHeartbeatSentAt:0,lastReadySentAt:0,pendingCommands:{},nextCommandId:1,lastSnapshotAppliedAt:0,lastCommandAckAt:0,stats:{tx:0,rx:0,txFailed:0,snapshotTx:0,snapshotRx:0,lastTxAt:0,lastRxAt:0,lastAckAt:0},incomingChunks:{},processedRequests:{},activeRequestKey:null});
   startNetworkWatchdog();
-  const me=playerById(net.playerId);if(me)net.playerName=me.name;updateConnectionStatus('Connected to host. Waiting for the mission to begin.');menuTab='multiplayer';renderMenu();return;
+  const me=playerById(net.playerId);if(me)net.playerName=me.name;
+  peerSend(net.hostConn,{type:'client-ready',buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION,playerId:net.playerId});
+  updateConnectionStatus(`Connected · ${peerLinkLabel(net.hostConn)} · waiting for mission`);menuTab='multiplayer';renderMenu();return;
  }
+ if(packet.buildVersion&&packet.buildVersion!==GAME_BUILD_VERSION||packet.protocolVersion&&Number(packet.protocolVersion)!==MP_PROTOCOL_VERSION){updateConnectionStatus(`Version mismatch · host ${packet.buildVersion||'unknown'} / protocol ${packet.protocolVersion||'unknown'}; this page ${GAME_BUILD_VERSION} / protocol ${MP_PROTOCOL_VERSION}.`);return;}
  if(packet.type==='roster'){net.players=packet.players||net.players;net.localReady=!!playerById(net.playerId)?.ready;if(!net.localReady)net.lastReadySentAt=0;if(menuTab==='multiplayer'&&!state)renderMultiplayerMenu();if(state?.multiplayer){renderNetworkTurnStatus();renderAll();}return;}
- if(packet.type==='start-mission'){net.players=packet.players||net.players;net.gameStarted=true;net.rewardedMissionId=null;startMission(packet.missionId,true,true);peerSend(net.hostConn,{type:'mission-loaded',missionId:packet.missionId,buildVersion:GAME_BUILD_VERSION});return;}
- if(packet.type==='resume-mission'&&!net.host){net.gameStarted=true;net.rewardedMissionId=null;startMission(packet.missionId,true,true);if(packet.snapshot){net.snapshotVersion=packet.version||0;net.phaseEpoch=packet.epoch||net.phaseEpoch||0;applyNetworkSnapshot(packet.snapshot);}return;}
+ if(packet.type==='start-mission'){
+  net.players=packet.players||net.players;net.gameStarted=true;net.rewardedMissionId=null;startMission(packet.missionId,true,true);
+  if(packet.snapshot){net.phaseEpoch=Number(packet.epoch)||0;net.snapshotVersion=Number(packet.version)||0;applyNetworkSnapshot(packet.snapshot);}
+  peerSend(net.hostConn,{type:'mission-loaded',missionId:packet.missionId,buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION});
+  peerSend(net.hostConn,{type:'request-sync',buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION});return;
+ }
+ if(packet.type==='resume-mission'&&!net.host){net.players=packet.players||net.players;net.gameStarted=true;net.rewardedMissionId=null;startMission(packet.missionId,true,true);if(packet.snapshot){net.snapshotVersion=Number(packet.version)||0;net.phaseEpoch=Number(packet.epoch)||0;applyNetworkSnapshot(packet.snapshot);}peerSend(net.hostConn,{type:'snapshot-ack',buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION,version:net.snapshotVersion,epoch:net.phaseEpoch,ownUnits:state?.units?.filter(u=>u.team==='blue'&&u.playerId===net.playerId).length||0,teamUnits:state?.units?.filter(u=>u.team==='blue').length||0,phase:state?.phase||'',turn:state?.turn||0});return;}
  if(packet.type==='command-result'&&!net.host){
-  const pending=net.pendingCommands?.[packet.requestId];if(pending)delete net.pendingCommands[packet.requestId];
-  net.lastCommandAckAt=Date.now();
+  const pending=net.pendingCommands?.[packet.requestId];if(pending)delete net.pendingCommands[packet.requestId];net.lastCommandAckAt=Date.now();
+  updateConnectionStatus(packet.accepted?`Order confirmed · ${GAME_BUILD_VERSION} · host snapshot ${packet.version||0}`:`Order not accepted · ${packet.reason||'Check the order'}`);
+  if(Number(packet.version||0)>(net.snapshotVersion||0))peerSend(net.hostConn,{type:'request-sync',buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION});
+  if(!packet.accepted)toast(packet.reason||'The host rejected that order.');return;
+ }
+ if(packet.type==='phase-sync'&&!net.host){
+  const epoch=Number(packet.epoch)||0,version=Number(packet.version)||0;
+  if(epoch<(net.phaseEpoch||0)||version<(net.snapshotVersion||0)){sendSnapshotAck();return;}
   if(packet.players)net.players=packet.players;
-  const version=Number(packet.version)||0,epoch=Number(packet.epoch)||0;
-  if(packet.snapshot&&version>net.snapshotVersion&&epoch>=(net.phaseEpoch||0)){net.snapshotVersion=version;net.phaseEpoch=Math.max(net.phaseEpoch||0,epoch);applyNetworkSnapshot(packet.snapshot);}
-  updateConnectionStatus(packet.accepted?`Order confirmed · ${GAME_BUILD_VERSION} · sync ${net.snapshotVersion}`:`Order not accepted · ${packet.reason||'Check the order'} · sync ${net.snapshotVersion}`);
-  if(!packet.accepted)toast(packet.reason||'The host rejected that order.');
+  if(packet.snapshot&&version>(net.snapshotVersion||0)){net.phaseEpoch=epoch;net.snapshotVersion=version;if(!applyNetworkSnapshot(packet.snapshot))updateConnectionStatus('Received a phase update but could not render the snapshot; requesting retry.');}
+  else sendSnapshotAck();
+  net.localReady=!!playerById(net.playerId)?.ready;renderNetworkTurnStatus();return;
+ }
+ if(packet.type==='snapshot'&&!net.host){
+  const epoch=Number(packet.epoch)||0,version=Number(packet.version)||0;
+  if(epoch<(net.phaseEpoch||0)||version<(net.snapshotVersion||0)){sendSnapshotAck();return;}
+  if(packet.players)net.players=packet.players;
+  if(packet.snapshot&&version>(net.snapshotVersion||0)){net.phaseEpoch=Math.max(net.phaseEpoch||0,epoch);net.snapshotVersion=version;if(!applyNetworkSnapshot(packet.snapshot))updateConnectionStatus('Received a battle update but could not render it; requesting retry.');}
+  else sendSnapshotAck();
   return;
  }
- if(packet.type==='phase-sync'&&!net.host){if(packet.protocolVersion&&Number(packet.protocolVersion)!==MP_PROTOCOL_VERSION){updateConnectionStatus('Protocol mismatch · refresh this page and rejoin.');return;}const epoch=Number(packet.epoch)||0,version=Number(packet.version)||0;if(epoch<(net.phaseEpoch||0)||version<=net.snapshotVersion)return;net.phaseEpoch=epoch;net.snapshotVersion=Math.max(net.snapshotVersion,version);net.pendingCommands={};if(packet.players)net.players=packet.players;net.localReady=!!playerById(net.playerId)?.ready;if(!net.localReady)net.lastReadySentAt=0;if(packet.snapshot)applyNetworkSnapshot(packet.snapshot);else if(state?.multiplayer)renderAll();return;}
- if(packet.type==='snapshot'&&!net.host){if(packet.protocolVersion&&Number(packet.protocolVersion)!==MP_PROTOCOL_VERSION)return;const epoch=Number(packet.epoch)||0;if(epoch<(net.phaseEpoch||0))return;if(packet.version>net.snapshotVersion){net.snapshotVersion=packet.version;net.phaseEpoch=Math.max(net.phaseEpoch||0,epoch);net.pendingCommands={};applyNetworkSnapshot(packet.snapshot);}return;}
  if(packet.type==='room-ended'){leaveLanRoom(false);toast('The host closed the room.');}
 }
 function syncLanProfile(){if(!net.active||net.gameStarted)return;const p=playerById(net.playerId);if(!p)return;p.profile=multiplayerProfilePayload();if(net.host)broadcastRoster();else peerSend(net.hostConn,{type:'profile',profile:p.profile});}
 async function createLanRoom(){
  if(!window.isSecureContext||!window.RTCPeerConnection){toast('Browser multiplayer needs a secure HTTPS game page and WebRTC support. Publish this HTML to an HTTPS site, then open that address.');return;}if(!window.Peer){toast('The browser multiplayer library did not load. Check your internet connection and reload the game.');return;}
- const name=safeCommanderName($('mpName')?.value,'Host'),code=makeRoomCode(),peer=new window.Peer(roomPeerId(code),{debug:1});net.peer=peer;updateConnectionStatus('Connecting to the browser room service…');
+ const name=safeCommanderName($('mpName')?.value,'Host'),code=makeRoomCode(),peer=makeMultiplayerPeer(roomPeerId(code));net.peer=peer;peer.on('connection',conn=>attachHostConnection(conn));peer.on('error',err=>{console.warn('Peer host error',err);if(err.type==='unavailable-id')updateConnectionStatus('That room code is already in use. Leave and create another room.');else if(err.type!=='disconnected')updateConnectionStatus(`Room network error: ${err.message||err.type||'unknown'}`);});updateConnectionStatus('Connecting to the browser room service…');
  try{await new Promise((resolve,reject)=>{let settled=false;const timer=setTimeout(()=>{if(!settled){settled=true;reject(new Error('Connection timed out. Check internet access.'));}},15000);peer.on('open',()=>{if(!settled){settled=true;clearTimeout(timer);resolve();}});peer.on('error',err=>{if(!settled){settled=true;clearTimeout(timer);reject(err);}});});
-  Object.assign(net,{active:true,host:true,playerId:'P1',hostId:'P1',roomCode:code,playerName:name,players:[{id:'P1',name,slot:0,color:MP_COLORS[0],host:true,connected:true,ready:false,profile:multiplayerProfilePayload()}],snapshotVersion:0,phaseEpoch:0,gameStarted:false,localReady:false,commandQueue:[],processingCommand:false,pendingAllReadyPhase:null,readyQueuedByPlayer:{},ambushChainActive:false,outboundQueue:Promise.resolve(),rewardedMissionId:null,connectionsByPlayer:{},connectionStatus:'Room is open'});
+  Object.assign(net,{active:true,host:true,playerId:'P1',hostId:'P1',roomCode:code,playerName:name,players:[{id:'P1',name,slot:0,color:MP_COLORS[0],host:true,connected:true,ready:false,profile:multiplayerProfilePayload()}],snapshotVersion:0,phaseEpoch:0,gameStarted:false,localReady:false,commandQueue:[],processingCommand:false,pendingAllReadyPhase:null,readyQueuedByPlayer:{},ambushChainActive:false,outboundQueue:Promise.resolve(),rewardedMissionId:null,connectionsByPlayer:{},connectionStatus:'Room is open',stats:{tx:0,rx:0,txFailed:0,snapshotTx:0,snapshotRx:0,lastTxAt:0,lastRxAt:0,lastAckAt:0},chunkCounter:0,incomingChunks:{},processedRequests:{},activeRequestKey:null});
   startNetworkWatchdog();
-  peer.on('connection',conn=>attachHostConnection(conn));peer.on('error',err=>{console.warn('Peer host error',err);if(err.type==='unavailable-id')updateConnectionStatus('That room code is already in use. Leave and create another room.');else if(err.type!=='disconnected')updateConnectionStatus(`Room network error: ${err.message||err.type||'unknown'}`);});
   updateConnectionStatus(`Room ${code} is open. Waiting for commanders to join.`);menuTab='multiplayer';renderMenu();
  }catch(e){console.error(e);try{peer.destroy();}catch{}net.peer=null;updateConnectionStatus('Could not create room. Check internet access and try again.');toast(`Could not host browser room: ${e.message||e.type||'network error'}`);}
 }
 async function joinLanRoom(nameOverride){
  if(!window.isSecureContext||!window.RTCPeerConnection){toast('Browser multiplayer needs a secure HTTPS game page and WebRTC support. Publish this HTML to an HTTPS site, then open that address.');return;}if(!window.Peer){toast('The browser multiplayer library did not load. Check your internet connection and reload the game.');return;}
  const name=safeCommanderName(nameOverride||$('mpGuestName')?.value,'Guest'),code=String($('mpJoinCode')?.value||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==8){toast('Enter the eight-character room code.');return;}
- const peer=new window.Peer(undefined,{debug:1});net.peer=peer;updateConnectionStatus('Connecting to the browser room service…');
+ const peer=makeMultiplayerPeer();net.peer=peer;updateConnectionStatus('Connecting to the browser room service…');
  try{
   await new Promise((resolve,reject)=>{let settled=false;const timer=setTimeout(()=>{if(!settled){settled=true;reject(new Error('Could not reach the room service. Check internet access.'));}},15000);peer.on('open',()=>{if(!settled){settled=true;clearTimeout(timer);resolve();}});peer.on('error',err=>{if(!settled){settled=true;clearTimeout(timer);reject(err);}});});
-  const token=makePlayerToken(code),conn=peer.connect(roomPeerId(code),{reliable:true,serialization:'json'});net.hostConn=conn;attachGuestConnection(conn);
+  const token=makePlayerToken(code),conn=peer.connect(roomPeerId(code),{reliable:true,serialization:'binary',label:'trenchline-v8'});net.hostConn=conn;attachGuestConnection(conn);
   await new Promise((resolve,reject)=>{let settled=false;const timer=setTimeout(()=>{if(!settled){settled=true;clearTimeout(timer);reject(new Error('Room not found or host did not respond. Check the code and ask the host to keep the room open.'));}},18000);conn.on('open',()=>peerSend(conn,{type:'join',buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION,name,token,profile:multiplayerProfilePayload()}));conn.on('data',packet=>{if(packet?.type==='welcome'&&!settled){settled=true;clearTimeout(timer);if(Number(packet.protocolVersion)!==MP_PROTOCOL_VERSION||packet.buildVersion!==GAME_BUILD_VERSION)reject(new Error(`Version mismatch. Host ${packet.buildVersion||'unknown'} / protocol ${packet.protocolVersion||'unknown'}; this page ${GAME_BUILD_VERSION} / protocol ${MP_PROTOCOL_VERSION}. Reload all devices.`));else resolve();}else if(packet?.type==='reject'&&!settled){settled=true;clearTimeout(timer);reject(new Error(packet.reason||'Room connection rejected.'));}});conn.on('error',err=>{if(!settled){settled=true;clearTimeout(timer);reject(err);}});});
-  net.playerToken=token;net.lastHostPacketAt=Date.now();peerSend(conn,{type:'request-sync'});menuTab='multiplayer';renderMenu();
+  net.playerToken=token;net.lastHostPacketAt=Date.now();peerSend(conn,{type:'request-sync',buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION});menuTab='multiplayer';renderMenu();
  }catch(e){console.error(e);try{peer.destroy();}catch{}net.peer=null;net.hostConn=null;net.active=false;updateConnectionStatus(e.message||'Could not join room.');toast(`Could not join browser room: ${e.message||e.type||'network error'}`);}
 }
-function leaveLanRoom(notify=true){if(net.snapshotTimer)clearTimeout(net.snapshotTimer);if(net.watchdogTimer)clearInterval(net.watchdogTimer);net.watchdogTimer=null;net.enemyTurnGeneration++;net.volleyCompletion=null;net.volleyStartedAt=0;if(notify&&net.active){if(net.host){broadcastPeer({type:'room-ended'});Object.values(net.connectionsByPlayer||{}).forEach(c=>{try{c.close();}catch{}});}else peerSend(net.hostConn,{type:'leave'});}try{net.hostConn?.close();}catch{}try{net.peer?.destroy();}catch{}Object.assign(net,{active:false,host:false,playerId:null,hostId:null,roomCode:null,playerName:'Commander',players:[],cursor:0,snapshotVersion:0,phaseEpoch:0,gameStarted:false,localReady:false,pollTimer:null,commandQueue:[],processingCommand:false,pendingAllReadyPhase:null,readyQueuedByPlayer:{},ambushChainActive:false,outboundQueue:Promise.resolve(),rewardedMissionId:null,snapshotTimer:null,peer:null,hostConn:null,connectionsByPlayer:{},playerToken:null,connectionStatus:'Offline',watchdogTimer:null,lastHostPacketAt:0,lastSyncRequestAt:0,lastHeartbeatSentAt:0,lastReadySentAt:0,pendingCommands:{},nextCommandId:1,lastSnapshotAppliedAt:0,lastCommandAckAt:0,volleyStartedAt:0,volleyCompletion:null,enemyTurnHeartbeat:0,enemyTurnCursor:0,enemyTurnCurrentUnitId:null,ambushChainStartedAt:0});if(state?.multiplayer){state=null;selected=null;selectedBuilding=null;localLogClearAt=0;$('gameShell').classList.add('hidden');$('menuScreen').classList.remove('hidden');}menuTab='multiplayer';renderMenu();}
-function startLanMission(missionId){if(!net.active||!net.host)return;net.gameStarted=true;net.rewardedMissionId=null;broadcastPeer({type:'start-mission',missionId,players:net.players.map(p=>({...p,token:undefined}))});startMission(missionId,true,false);if(state?.multiplayer){updateLanRound(state.phase);scheduleNetworkSnapshot();}}
+function leaveLanRoom(notify=true){if(net.snapshotTimer)clearTimeout(net.snapshotTimer);if(net.watchdogTimer)clearInterval(net.watchdogTimer);net.watchdogTimer=null;net.enemyTurnGeneration++;net.volleyCompletion=null;net.volleyStartedAt=0;if(notify&&net.active){if(net.host){broadcastPeer({type:'room-ended'});Object.values(net.connectionsByPlayer||{}).forEach(c=>{try{c.close();}catch{}});}else peerSend(net.hostConn,{type:'leave'});}try{net.hostConn?.close();}catch{}try{net.peer?.destroy();}catch{}Object.assign(net,{active:false,host:false,playerId:null,hostId:null,roomCode:null,playerName:'Commander',players:[],cursor:0,snapshotVersion:0,phaseEpoch:0,gameStarted:false,localReady:false,pollTimer:null,commandQueue:[],processingCommand:false,pendingAllReadyPhase:null,readyQueuedByPlayer:{},ambushChainActive:false,outboundQueue:Promise.resolve(),rewardedMissionId:null,snapshotTimer:null,peer:null,hostConn:null,connectionsByPlayer:{},playerToken:null,connectionStatus:'Offline',watchdogTimer:null,lastHostPacketAt:0,lastSyncRequestAt:0,lastHeartbeatSentAt:0,lastReadySentAt:0,pendingCommands:{},nextCommandId:1,lastSnapshotAppliedAt:0,lastCommandAckAt:0,volleyStartedAt:0,volleyCompletion:null,enemyTurnHeartbeat:0,enemyTurnCursor:0,enemyTurnCurrentUnitId:null,ambushChainStartedAt:0,stats:{tx:0,rx:0,txFailed:0,snapshotTx:0,snapshotRx:0,lastTxAt:0,lastRxAt:0,lastAckAt:0},chunkCounter:0,incomingChunks:{},processedRequests:{},activeRequestKey:null});if(state?.multiplayer){state=null;selected=null;selectedBuilding=null;localLogClearAt=0;$('gameShell').classList.add('hidden');$('menuScreen').classList.remove('hidden');}menuTab='multiplayer';renderMenu();}
+function startLanMission(missionId){
+ if(!net.active||!net.host)return;
+ net.rewardedMissionId=null;net.snapshotVersion=0;net.phaseEpoch=0;
+ startMission(missionId,true,false);
+ if(!state?.multiplayer)return;
+ net.gameStarted=true;
+ net.players.forEach(p=>{p.ready=false;p.lastSnapshotAckVersion=0;p.lastSnapshotSentVersion=0;p.lastSnapshotSentAt=0;});
+ net.snapshotVersion=1;
+ const packet={type:'start-mission',buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION,missionId,version:net.snapshotVersion,epoch:net.phaseEpoch,players:net.players.map(p=>({...p,token:undefined})),snapshot:{state}};
+ broadcastPeer(packet);
+ updateLanRound(state.phase);
+ publishNetworkSnapshot('mission-initialized');
+}
 function handleHostRoomEvent(ev){if(ev.type==='command'){net.commandQueue.push(ev);processNetworkCommands();}else if(ev.type==='all-ready'){net.pendingAllReadyPhase=ev.phase;maybeCompleteReadyPhase();}}
 function maybeCompleteReadyPhase(){
  if(!net.host||!net.pendingAllReadyPhase||!state||net.processingCommand||net.commandQueue.length||state.volleyBusy||net.ambushChainActive)return;
@@ -467,7 +617,7 @@ function processNetworkCommands(){
  if(!net.host||net.processingCommand)return;
  if(!net.commandQueue.length){maybeCompleteReadyPhase();return;}
  if(!state||state.volleyBusy||state.phase==='enemy'||net.ambushChainActive)return;
- const ev=net.commandQueue.shift(),pid=ev.playerId,p=ev.payload||{},cmd=ev.commandType||p.type;
+ const ev=net.commandQueue.shift(),pid=ev.playerId,p=ev.payload||{},cmd=ev.commandType||p.type;net.activeRequestKey=ev.requestKey||null;
  const localUI={selected,selectedBuilding,activeWeapon,mode,deploySelectedType};
  net.processingCommand=true;net.executingPlayerId=pid;
  let accepted=false,reason='Order rejected. Check ownership, range, movement points, ammunition and available funds.';
@@ -493,21 +643,19 @@ function processNetworkCommands(){
   }
  }catch(e){console.error('P2P command failed',e);reason=`Host could not process order: ${e.message||'unknown error'}`;}
  finally{
-  net.executingPlayerId=null;net.processingCommand=false;
+  net.executingPlayerId=null;net.processingCommand=false;net.activeRequestKey=null;
   selected=localUI.selected&&state?.units.some(v=>v.id===localUI.selected)?localUI.selected:null;
   selectedBuilding=localUI.selectedBuilding&&state?.buildings.some(v=>v.id===localUI.selectedBuilding)?localUI.selectedBuilding:null;
   activeWeapon=selected?localUI.activeWeapon:null;mode=localUI.mode;deploySelectedType=localUI.deploySelectedType;
  }
- // Always return an authoritative result to the issuing guest. A rejected action also returns the latest state so the client cannot remain on a divergent view.
- if(ev.type==='command'&&ev.requestId)sendCommandResult(pid,ev.requestId,accepted,accepted?'Order accepted.':reason);
- renderAll();draw();
- if(net.commandQueue.length)setTimeout(processNetworkCommands,80);else maybeCompleteReadyPhase();
+ if(ev.type==='command'&&ev.requestId){net.processedRequests[ev.requestKey||`${pid}|${ev.requestId}`]={accepted,reason:accepted?'Order accepted.':reason,at:Date.now()};const keys=Object.keys(net.processedRequests);if(keys.length>250)keys.slice(0,keys.length-200).forEach(k=>delete net.processedRequests[k]);sendCommandResult(pid,ev.requestId,accepted,accepted?'Order accepted.':reason);}
+ renderAll();draw();publishNetworkSnapshot(ev.type==='ready'?'ready-processed':'command-processed');
+ if(net.commandQueue.length)setTimeout(processNetworkCommands,65);else maybeCompleteReadyPhase();
 }
 function sendCommandResult(pid,requestId,accepted,reason=''){
  if(!net.host||!requestId||!state)return;
  const conn=net.connectionsByPlayer[pid];if(!conn?.open)return;
- net.snapshotVersion=(net.snapshotVersion||0)+1;
- peerSend(conn,{type:'command-result',requestId,accepted:!!accepted,reason:String(reason||''),buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION,epoch:net.phaseEpoch||0,version:net.snapshotVersion,phase:state.phase,turn:state.turn,players:net.players.map(p=>({...p,token:undefined})),snapshot:{state}});
+ peerSend(conn,{type:'command-result',requestId,accepted:!!accepted,reason:String(reason||''),buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION,epoch:net.phaseEpoch||0,version:net.snapshotVersion||0,phase:state.phase,turn:state.turn,serverTime:Date.now()});
 }
 function networkStateCounts(){
  if(!state)return {mine:0,team:0};
@@ -518,36 +666,64 @@ function sendLanCommand(type,payload){
  if(!playerCanAct(net.playerId))return false;
  if(!net.hostConn?.open){toast('Not connected to the host. Your order was not sent.');updateConnectionStatus('Disconnected · order not sent.');return false;}
  const requestId=`${net.playerId}-${net.nextCommandId++}`;
- net.pendingCommands[requestId]={type,sentAt:Date.now()};
- const sent=peerSend(net.hostConn,{type:'command',requestId,commandType:type,payload,clientTime:Date.now(),buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION});
+ const packet={type:'command',requestId,commandType:type,payload,clientTime:Date.now(),buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION};
+ net.pendingCommands[requestId]={type,sentAt:Date.now(),lastRetryAt:Date.now(),tries:0,packet};
+ const sent=peerSend(net.hostConn,packet);
  if(!sent){delete net.pendingCommands[requestId];toast('Order was not sent. Check the host connection.');updateConnectionStatus('Order not sent · reconnecting to host.');return false;}
- updateConnectionStatus(`Sending ${type} · ${Object.keys(net.pendingCommands).length} pending`);
- return true;
+ updateConnectionStatus(`Sending ${type} · ${Object.keys(net.pendingCommands).length} pending`);return true;
 }
-async function requestLanReady(phase){if(!net.active)return false;const p=playerById(net.playerId);if(!p||p.ready)return false;net.localReady=true;renderAll();if(net.host){p.ready=true;broadcastRoster();const connected=net.players.filter(q=>q.connected);if(connected.length&&connected.every(q=>q.ready)){net.pendingAllReadyPhase=phase;maybeCompleteReadyPhase();}}else if(!peerSend(net.hostConn,{type:'ready',phase})){net.localReady=false;net.lastReadySentAt=0;toast('Could not send Ready. Check your connection.');renderAll();}else{net.lastReadySentAt=Date.now();}return true;}
+async function requestLanReady(phase){if(!net.active)return false;const p=playerById(net.playerId);if(!p||p.ready)return false;net.localReady=true;renderAll();if(net.host){p.ready=true;broadcastRoster();const connected=net.players.filter(q=>q.connected);if(connected.length&&connected.every(q=>q.ready)){net.pendingAllReadyPhase=phase;maybeCompleteReadyPhase();}}else if(!peerSend(net.hostConn,{type:'ready',phase,buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION})){net.localReady=false;net.lastReadySentAt=0;toast('Could not send Ready. Check your connection.');renderAll();}else{net.lastReadySentAt=Date.now();}return true;}
 async function updateLanRound(phase){if(!net.active||!net.host)return;net.players.forEach(p=>p.ready=false);net.localReady=false;net.pendingAllReadyPhase=null;if(phase&&state&&state.phase!==phase)console.warn('LAN phase notification mismatch',phase,state.phase);broadcastRoster();broadcastPhaseSync(`round:${phase||state?.phase||'unknown'}`);renderAll();}
-function scheduleNetworkSnapshot(){if(!net.active||!net.host||net.applyingSnapshot||!state||net.snapshotTimer)return;net.snapshotTimer=setTimeout(()=>{net.snapshotTimer=null;if(!state||!net.active||!net.host)return;net.snapshotVersion++;broadcastPeer({type:'snapshot',buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION,version:net.snapshotVersion,epoch:net.phaseEpoch||0,snapshot:{state}});},90);}
-function applyNetworkSnapshot(snapshot){
- if(!snapshot?.state)return;
- const old=state,localSelected=selected,localBuilding=selectedBuilding,localWeapon=activeWeapon,localMode=mode;
- net.applyingSnapshot=true;state=snapshot.state;W=state.level.width;H=state.level.height;
- // Selection, current tool and temporary animation feedback belong to this browser only.
- selected=localSelected&&state.units.some(v=>v.id===localSelected)?localSelected:null;
- selectedBuilding=localBuilding&&state.buildings.some(v=>v.id===localBuilding)?localBuilding:null;
- if(selected){selectedBuilding=null;const picked=state.units.find(v=>v.id===selected);activeWeapon=picked&&picked.playerId===net.playerId?localWeapon:null;mode=localMode;}
- else if(selectedBuilding){activeWeapon=null;mode=localMode;}
- else{activeWeapon=null;mode=state.phase==='deploy'?'deploy':'move';}
- if(!net.host&&state.phase==='complete'&&net.rewardedMissionId!==state.missionId){profile.techMoney+=state.level.reward||0;if(!profile.completedLevels.includes(state.missionId))profile.completedLevels.push(state.missionId);net.rewardedMissionId=state.missionId;}
- if(!net.host&&(state.phase==='complete'||state.phase==='defeat')&&old?.phase!==state.phase){openMissionResult(state.phase==='complete');}
- if(old?.units){for(const nu of state.units){const ou=old.units.find(u=>u.id===nu.id);if(ou&&(ou.x!==nu.x||ou.y!==nu.y))addAnim({kind:'move',unitId:nu.id,from:{x:ou.x,y:ou.y},to:{x:nu.x,y:nu.y},duration:260});if(ou&&nu.hp<ou.hp)addFloat(nu.x,nu.y,`-${ou.hp-nu.hp}`,'#ffb2a7');}}
- net.localReady=!!playerById(net.playerId)?.ready;net.lastSnapshotAppliedAt=Date.now();
- renderAll();draw();net.applyingSnapshot=false;
+function scheduleNetworkSnapshot(){
+ if(!net.active||!net.host||net.applyingSnapshot||!state||net.snapshotTimer)return;
+ net.snapshotTimer=setTimeout(()=>{net.snapshotTimer=null;if(state&&net.active&&net.host)publishNetworkSnapshot('render-state-change');},40);
 }
-function renderNetworkTurnStatus(){if(!state?.multiplayer)return;const connected=net.players.filter(p=>p.connected),ready=connected.filter(p=>p.ready).length,total=connected.length,me=playerById(net.playerId),isReady=!!(net.localReady||me?.ready),el=$('mpTurnStatus'),b=$('endTurnBtn');if(el){el.classList.remove('hidden');const disconnected=net.players.filter(p=>!p.connected).length,own=state.units.filter(u=>u.team==='blue'&&u.playerId===net.playerId).length,team=state.units.filter(u=>u.team==='blue').length,pending=Object.keys(net.pendingCommands||{}).length;const phaseLabel=net.active&&(!me||!me.connected)?'Connection lost':state.phase==='deploy'?`Deploy ${ready}/${total}`:state.phase==='player'?(isReady?`Waiting ${ready}/${total}`:`Allied ${ready}/${total}`):state.phase==='enemy'?`Enemy AI · T${state.turn}`:state.phase==='complete'?'Complete':state.phase==='defeat'?'Defeat':'';el.textContent=`${phaseLabel} · Units ${own}/${team} · v${net.snapshotVersion||0}`;el.title=`${phaseLabel} · You control ${own} of ${team} allied units · ${pending} pending order(s) · snapshot ${net.snapshotVersion||0} · build ${GAME_BUILD_VERSION} / protocol ${MP_PROTOCOL_VERSION}${disconnected?` · ${disconnected} offline`:''}`;}if(b){if(state.phase==='player')b.textContent=isReady?'Waiting for allies…':`Ready · ${ready}/${total}`;else if(state.phase==='deploy')b.textContent=isReady?'Ready · waiting for allies':`Ready to begin · ${ready}/${total}`;else if(state.phase==='enemy')b.textContent='Enemy AI acting…';else if(state.phase==='complete'||state.phase==='defeat')b.textContent='Mission ended';}}
-function renderMultiplayerMenu(){const host=$('menuContent');if(!net.active){host.innerHTML=`<div class="menu-section-title"><div><h1>Browser Multiplayer</h1><p>Host or join from a phone, Chromebook, tablet or computer. No Windows, Linux, app install or local host program is required.</p></div><span class="mp-badge">WEBRTC · 2–4 PLAYERS · BUILD 2026.12.29.2</span></div><div class="mp-layout"><section class="mp-panel"><h2>Host a room</h2><p>Create a room in this browser. Keep this page open while everyone plays.</p><div class="mp-field"><label>COMMANDER NAME</label><input id="mpName" maxlength="20" placeholder="Your name" value="Host"></div><button class="primary wide" id="mpHostBtn">Create browser room</button></section><section class="mp-panel"><h2>Join a room</h2><p>Enter the eight-character code from the host. Everyone should use the same game page.</p><div class="mp-field"><label>COMMANDER NAME</label><input id="mpGuestName" maxlength="20" placeholder="Your name" value="Guest"></div><div class="mp-field"><label>ROOM CODE</label><input id="mpJoinCode" maxlength="8" placeholder="ABCD2345" style="text-transform:uppercase;letter-spacing:.18em"></div><button class="primary wide" id="mpJoinBtn">Join browser room</button></section></div><div class="mp-status" id="mpConnectionStatus">Browser multiplayer ready · Build 2026.12.29.2 · Protocol 5. Internet access is needed to establish the connection.</div><div class="mp-note">No device runs a local server. A small public PeerJS service is used only to introduce peers; after connecting, gameplay data travels over an encrypted WebRTC data channel directly between browsers when the network permits. Internet access is required for room setup. Some school, work or restricted Wi-Fi networks may block peer-to-peer connections.</div>`;
+function sendSnapshotAck(){
+ if(!net.active||net.host||!net.hostConn?.open||!state)return false;
+ const own=state.units.filter(u=>u.team==='blue'&&u.playerId===net.playerId).length,team=state.units.filter(u=>u.team==='blue').length;
+ const ok=peerSend(net.hostConn,{type:'snapshot-ack',buildVersion:GAME_BUILD_VERSION,protocolVersion:MP_PROTOCOL_VERSION,version:net.snapshotVersion||0,epoch:net.phaseEpoch||0,ownUnits:own,teamUnits:team,phase:state.phase,turn:state.turn,clientTime:Date.now()});
+ if(ok&&net.stats){net.stats.snapshotRx=(net.stats.snapshotRx||0)+1;net.stats.lastAckAt=Date.now();}
+ return ok;
+}
+function applyNetworkSnapshot(snapshot){
+ if(!snapshot?.state)return false;
+ const old=state,localSelected=selected,localBuilding=selectedBuilding,localWeapon=activeWeapon,localMode=mode;
+ net.applyingSnapshot=true;let applied=false;
+ try{
+  state=snapshot.state;W=state.level.width;H=state.level.height;
+  selected=localSelected&&state.units.some(v=>v.id===localSelected)?localSelected:null;
+  selectedBuilding=localBuilding&&state.buildings.some(v=>v.id===localBuilding)?localBuilding:null;
+  if(selected){selectedBuilding=null;const picked=state.units.find(v=>v.id===selected);activeWeapon=picked&&picked.playerId===net.playerId?localWeapon:null;mode=localMode;}
+  else if(selectedBuilding){activeWeapon=null;mode=localMode;}
+  else{activeWeapon=null;mode=state.phase==='deploy'?'deploy':'move';}
+  if(!net.host&&state.phase==='complete'&&net.rewardedMissionId!==state.missionId){profile.techMoney+=state.level.reward||0;if(!profile.completedLevels.includes(state.missionId))profile.completedLevels.push(state.missionId);net.rewardedMissionId=state.missionId;}
+  if(!net.host&&(state.phase==='complete'||state.phase==='defeat')&&old?.phase!==state.phase)openMissionResult(state.phase==='complete');
+  if(old?.units){for(const nu of state.units){const ou=old.units.find(u=>u.id===nu.id);if(ou&&(ou.x!==nu.x||ou.y!==nu.y))addAnim({kind:'move',unitId:nu.id,from:{x:ou.x,y:ou.y},to:{x:nu.x,y:nu.y},duration:260});if(ou&&nu.hp<ou.hp)addFloat(nu.x,nu.y,`-${ou.hp-nu.hp}`,'#ffb2a7');}}
+  net.localReady=!!playerById(net.playerId)?.ready;net.lastSnapshotAppliedAt=Date.now();
+  renderAll();draw();applied=true;
+ }catch(e){console.error('Could not apply authoritative multiplayer snapshot',e);updateConnectionStatus(`State update failed: ${e.message||'unknown error'}`);}
+ finally{net.applyingSnapshot=false;}
+ if(applied&&!net.host)sendSnapshotAck();
+ return applied;
+}
+function renderNetworkTurnStatus(){
+ if(!state?.multiplayer)return;
+ const connected=net.players.filter(p=>p.connected),ready=connected.filter(p=>p.ready).length,total=connected.length,me=playerById(net.playerId),isReady=!!(net.localReady||me?.ready),el=$('mpTurnStatus'),b=$('endTurnBtn');
+ if(el){
+  el.classList.remove('hidden');
+  const disconnected=net.players.filter(p=>!p.connected).length,own=state.units.filter(u=>u.team==='blue'&&u.playerId===net.playerId).length,team=state.units.filter(u=>u.team==='blue').length,pending=Object.keys(net.pendingCommands||{}).length;
+  const phaseLabel=net.active&&(!me||!me.connected)?'Connection lost':state.phase==='deploy'?`Deploy ${ready}/${total}`:state.phase==='player'?(isReady?`Waiting ${ready}/${total}`:`Allied ${ready}/${total}`):state.phase==='enemy'?`Enemy AI · T${state.turn}`:state.phase==='complete'?'Complete':state.phase==='defeat'?'Defeat':'';
+  const links=net.host?net.players.filter(p=>p.id!==net.playerId).map(p=>`${p.name}: ${p.connected?`ACK ${p.lastSnapshotAckVersion||0}/${net.snapshotVersion||0} · own ${p.lastSnapshotOwnUnitCount??'?'} · team ${p.lastSnapshotUnitCount??'?' } · ${p.linkState||'channel pending'}`:'offline'}`).join(' | '):`${peerLinkLabel(net.hostConn)} · RX ${net.stats?.rx||0} · applied ${net.stats?.snapshotRx||0} · pending ${pending}`;
+  const ackText=net.host?`ACK ${net.players.filter(p=>p.id!==net.playerId&&p.connected&&(p.lastSnapshotAckVersion||0)>=(net.snapshotVersion||0)).length}/${Math.max(0,connected.length-1)}`:`${peerLinkState(net.hostConn).data.toUpperCase()} · ICE ${peerLinkState(net.hostConn).ice}`;
+  el.textContent=`${phaseLabel} · Units ${own}/${team} · Snap ${net.snapshotVersion||0} · ${ackText}`;
+  el.title=`${phaseLabel} · Your units ${own}; allied units ${team} · ${pending} pending order(s) · snapshot ${net.snapshotVersion||0} · last applied ${net.lastSnapshotAppliedAt?new Date(net.lastSnapshotAppliedAt).toLocaleTimeString(): 'never'} · build ${GAME_BUILD_VERSION} / protocol ${MP_PROTOCOL_VERSION} · TX ${net.stats?.tx||0} RX ${net.stats?.rx||0} failed ${net.stats?.txFailed||0} · ${links}${disconnected?` · ${disconnected} offline`:''}`;
+ }
+ if(b){if(state.phase==='player')b.textContent=isReady?'Waiting for allies…':`Ready · ${ready}/${total}`;else if(state.phase==='deploy')b.textContent=isReady?'Ready · waiting for allies':`Ready to begin · ${ready}/${total}`;else if(state.phase==='enemy')b.textContent='Enemy AI acting…';else if(state.phase==='complete'||state.phase==='defeat')b.textContent='Mission ended';}
+}
+function renderMultiplayerMenu(){const host=$('menuContent');if(!net.active){host.innerHTML=`<div class="menu-section-title"><div><h1>Browser Multiplayer</h1><p>Host or join from a phone, Chromebook, tablet or computer. No Windows, Linux, app install or local host program is required.</p></div><span class="mp-badge">WEBRTC · 2–4 PLAYERS · BUILD 2026.12.29.5 · MP8</span></div><div class="mp-layout"><section class="mp-panel"><h2>Host a room</h2><p>Create a room in this browser. Keep this page open while everyone plays.</p><div class="mp-field"><label>COMMANDER NAME</label><input id="mpName" maxlength="20" placeholder="Your name" value="Host"></div><button class="primary wide" id="mpHostBtn">Create browser room</button></section><section class="mp-panel"><h2>Join a room</h2><p>Enter the eight-character code from the host. Everyone should use the same game page.</p><div class="mp-field"><label>COMMANDER NAME</label><input id="mpGuestName" maxlength="20" placeholder="Your name" value="Guest"></div><div class="mp-field"><label>ROOM CODE</label><input id="mpJoinCode" maxlength="8" placeholder="ABCD2345" style="text-transform:uppercase;letter-spacing:.18em"></div><button class="primary wide" id="mpJoinBtn">Join browser room</button></section></div><div class="mp-status" id="mpConnectionStatus">Browser multiplayer ready · Build 2026.12.29.5 · Protocol 8. Internet access is needed to establish the connection.</div><div class="mp-note">No device runs a local server. PeerJS introduces peers and WebRTC establishes the data path. STUN is tried first; the configured PeerJS TURN relays provide a fallback when a direct route is blocked. A relayed connection uses external relay bandwidth. Some managed networks may block both paths.</div>`;
   host.querySelector('#mpHostBtn').onclick=createLanRoom;host.querySelector('#mpJoinBtn').onclick=()=>joinLanRoom(host.querySelector('#mpGuestName').value.trim()||'Guest');return;}
  const slots=net.players.map(p=>`<div class="mp-player"><span class="mp-swatch" style="background:${p.color}"></span><div><b>${escapeHTML(p.name)}${p.host?' · HOST':''}</b><small>${MP_COLOR_NAMES[p.slot]||p.color} · ${p.connected?'Connected':'Disconnected'} · ${p.ready?'Ready':'Not ready'}</small></div></div>`).join('');let opts='';CAMPAIGNS.forEach(c=>{opts+=`<optgroup label="${c.name}">`+c.missions.map(m=>`<option value="${m.id}">${m.name} · ${m.width}×${m.height}</option>`).join('')+'</optgroup>';});
- host.innerHTML=`<div class="menu-section-title"><div><h1>Browser Room · ${net.roomCode}</h1><p>Share this code privately. The host browser must remain open and connected.</p></div><span class="mp-badge">${net.host?'HOST':'GUEST'} · ${net.players.length}/4 PLAYERS</span></div><div class="mp-layout"><section class="mp-panel"><h2>Room code</h2><div class="mp-room-code">${net.roomCode}</div><div class="mp-actions"><button id="mpCopyCode">Copy code</button><button class="danger" id="mpLeave">Leave room</button></div><div class="mp-players">${slots}</div><div class="mp-status" id="mpConnectionStatus">${escapeHTML(net.connectionStatus||'Waiting for players…')}</div></section><section class="mp-panel"><h2>${net.host?'Mission setup':'Waiting for host'}</h2>${net.host?`<p>Each player receives an independent field budget based on their own permanent deployment bonus. The friendly deployment zone is divided into equal bands.</p><div class="mp-field"><label>CAMPAIGN MISSION</label><select id="mpMission">${opts}</select></div><div class="mp-status">Shared allied phase · All connected players must ready up · Enemy AI acts after everyone is ready.</div><div class="mp-actions"><button class="primary" id="mpStart" ${net.players.filter(p=>p.connected).length<2?'disabled':''}>Start mission</button></div>`:`<p>You are ${escapeHTML(playerName(net.playerId))}. Your army color and ownership are assigned automatically. The host will choose the mission.</p><div class="mp-room-code" style="font-size:18px;letter-spacing:.04em">${MP_COLOR_NAMES[currentPlayerSlot()]}</div><div class="mp-status">Stay here until the host starts the mission.</div>`}</section></div><div class="mp-note">Each player controls only their own units and headquarters. Supply can be shared with allied units. Budgets, deployment upgrades and recruitment queues are tracked separately.</div>`;
+ host.innerHTML=`<div class="menu-section-title"><div><h1>Browser Room · ${net.roomCode}</h1><p>Share this code privately. The host browser must remain open and connected.</p></div><span class="mp-badge">${net.host?'HOST':'GUEST'} · ${net.players.length}/4 PLAYERS · ${GAME_BUILD_VERSION} · MP${MP_PROTOCOL_VERSION}</span></div><div class="mp-layout"><section class="mp-panel"><h2>Room code</h2><div class="mp-room-code">${net.roomCode}</div><div class="mp-actions"><button id="mpCopyCode">Copy code</button><button class="danger" id="mpLeave">Leave room</button></div><div class="mp-players">${slots}</div><div class="mp-status" id="mpConnectionStatus">${escapeHTML(net.connectionStatus||'Waiting for players…')}</div></section><section class="mp-panel"><h2>${net.host?'Mission setup':'Waiting for host'}</h2>${net.host?`<p>Each player receives an independent field budget based on their own permanent deployment bonus. The friendly deployment zone is divided into equal bands.</p><div class="mp-field"><label>CAMPAIGN MISSION</label><select id="mpMission">${opts}</select></div><div class="mp-status">Shared allied phase · All connected players must ready up · Enemy AI acts after everyone is ready.</div><div class="mp-actions"><button class="primary" id="mpStart" ${net.players.filter(p=>p.connected).length<2?'disabled':''}>Start mission</button></div>`:`<p>You are ${escapeHTML(playerName(net.playerId))}. Your army color and ownership are assigned automatically. The host will choose the mission.</p><div class="mp-room-code" style="font-size:18px;letter-spacing:.04em">${MP_COLOR_NAMES[currentPlayerSlot()]}</div><div class="mp-status">Stay here until the host starts the mission.</div>`}</section></div><div class="mp-note">Each player controls only their own units and headquarters. Supply can be shared with allied units. Budgets, deployment upgrades and recruitment queues are tracked separately.</div>`;
  host.querySelector('#mpCopyCode').onclick=()=>navigator.clipboard?.writeText(net.roomCode).then(()=>toast('Room code copied.')).catch(()=>toast(`Room code: ${net.roomCode}`));host.querySelector('#mpLeave').onclick=leaveLanRoom;if(net.host)host.querySelector('#mpStart').onclick=()=>startLanMission(host.querySelector('#mpMission').value);
 }
 function freshProfile(){return {techMoney:120,researchedTechs:[],deploymentBonus:0,completedLevels:[]};}
@@ -675,7 +851,7 @@ function setMode(m){mode=m;$('modeLabel').textContent=m==='move'?'MOVE: SELECT A
 function startTeamTurn(team){for(const u of state.units.filter(v=>v.team===team)){u.movesLeft=TYPES[u.type].multiMove||1;u.attacksLeft=TYPES[u.type].multiAttack||1;u.ambushLeft=TYPES[u.type].ambush||0;u.moveUsed=false;u.attackUsed=false;u.fireLocked=false;Object.keys(u.cooldowns||{}).forEach(id=>u.cooldowns[id]=Math.max(0,(u.cooldowns[id]||0)-1));u.resupplied=false;u.repairUsed=false;u.selfResupplied=false;if(state.turn>1){addMorale(u,15,'new turn');if(team==='blue'&&profile.researchedTechs.includes('combined_arms'))addMorale(u,5,'combined arms doctrine');}if(isVehicle(u)&&u.morale<25&&!u.surrendered)u.immobilizedTurns=Math.max(u.immobilizedTurns,1);}}
 function endTeamTurn(team){for(const u of state.units.filter(v=>v.team===team)){if(u.pinnedTurns>0)u.pinnedTurns--;if(u.immobilizedTurns>0)u.immobilizedTurns--;}}
 function movementAllowed(u){return u.movesLeft>0&&!u.surrendered&&u.pinnedTurns<=0&&u.immobilizedTurns<=0&&(u.maxFuel<=0||u.fuel>=1);}
-function moveUnit(u,x,y,ai=false){if(!ai&&net.active&&!net.host){sendLanCommand('move',{unitId:u?.id,x,y});return true;}if(!ai&&net.active&&!playerCanAct())return false;if(!u||(!ai&&net.active&&u.playerId!==activePlayerId())||!movementAllowed(u)||state.phase!==(ai?'enemy':'player')||state.volleyBusy)return false;const cost=moveCost(u,x,y);if(!Number.isFinite(cost)||(u.maxFuel>0&&u.fuel<1))return false;const from={x:u.x,y:u.y};u.x=x;u.y=y;u.movesLeft--;u.moveUsed=true;if(TYPES[u.type].setupAfterMove)u.fireLocked=true;u.entrenched=false;u.captureReadyTurn=null;u.captureTargetId=null;if(u.maxFuel>0)u.fuel=Math.max(0,u.fuel-1);addAnim({kind:'move',unitId:u.id,from,to:{x,y},duration:260});log(`${TYPES[u.type].name} moved to ${x+1}, ${y+1}. ${u.movesLeft} move(s) remain.`);addMorale(u,2,'advance');renderAll();draw();triggerAmbushes(u);return true;}
+function moveUnit(u,x,y,ai=false){if(!ai&&net.active&&!net.host){return sendLanCommand('move',{unitId:u?.id,x,y});}if(!ai&&net.active&&!playerCanAct())return false;if(!u||(!ai&&net.active&&u.playerId!==activePlayerId())||!movementAllowed(u)||state.phase!==(ai?'enemy':'player')||state.volleyBusy)return false;const cost=moveCost(u,x,y);if(!Number.isFinite(cost)||(u.maxFuel>0&&u.fuel<1))return false;const from={x:u.x,y:u.y};u.x=x;u.y=y;u.movesLeft--;u.moveUsed=true;if(TYPES[u.type].setupAfterMove)u.fireLocked=true;u.entrenched=false;u.captureReadyTurn=null;u.captureTargetId=null;if(u.maxFuel>0)u.fuel=Math.max(0,u.fuel-1);addAnim({kind:'move',unitId:u.id,from,to:{x,y},duration:260});log(`${TYPES[u.type].name} moved to ${x+1}, ${y+1}. ${u.movesLeft} move(s) remain.`);addMorale(u,2,'advance');renderAll();draw();triggerAmbushes(u);return true;}
 function ambushTargetAllowed(ambusher,target){const p=TYPES[ambusher.type].ambushTarget;if(p==='infantry')return !isVehicle(target)&&TYPES[target.type].armor===0&&!['Artillery','Logistics'].includes(TYPES[target.type].class);if(p==='armored')return isVehicle(target)&&TYPES[target.type].armor>0;if(p==='infantry_or_vehicle')return isVehicle(target)||!['Artillery','Logistics'].includes(TYPES[target.type].class);return true;}
 function ambushWeaponFor(ambusher,target){const t=TYPES[ambusher.type],mapped=t.ambushWeapons?.[isVehicle(target)?'vehicle':'infantry']||t.ambushWeapon;return (mapped&&weaponsOf(ambusher).find(w=>w.id===mapped))||weaponsOf(ambusher)[0]||null;}
 function triggerAmbushes(movedUnit){
@@ -698,7 +874,7 @@ function triggerAmbushes(movedUnit){
 }
 function canTarget(u,w,x,y){const d=dist(u,{x,y});return d>=1&&d<=maxRange(w)&&hasLOS(u.x,u.y,x,y);}
 function attackTile(u,w,x,y,ai=false,options={}){
- const ambush=!!options.ambush,onComplete=options.onComplete||(()=>{});if(!ai&&!ambush&&net.active&&!net.host){sendLanCommand('attack',{unitId:u?.id,weaponId:w?.id,x,y});return true;}if(!ai&&!ambush&&net.active&&!playerCanAct())return false;if(!u||(!ai&&!ambush&&net.active&&u.playerId!==activePlayerId())||!w||state.volleyBusy||u.surrendered||u.fireLocked)return false;if(weaponCooldown(u,w)>0)return false;if(!ambush&&(u.attacksLeft<=0||state.phase!==(ai?'enemy':'player')))return false;
+ const ambush=!!options.ambush,onComplete=options.onComplete||(()=>{});if(!ai&&!ambush&&net.active&&!net.host){return sendLanCommand('attack',{unitId:u?.id,weaponId:w?.id,x,y});}if(!ai&&!ambush&&net.active&&!playerCanAct())return false;if(!u||(!ai&&!ambush&&net.active&&u.playerId!==activePlayerId())||!w||state.volleyBusy||u.surrendered||u.fireLocked)return false;if(weaponCooldown(u,w)>0)return false;if(!ambush&&(u.attacksLeft<=0||state.phase!==(ai?'enemy':'player')))return false;
  const d=dist(u,{x,y});if(d<1||d>maxRange(w)){if(!options.silent)toast('Target is outside maximum weapon range.');return false;}const ammoCost=weaponAmmoCost(w);if(w.ammoKey&&(u.ammo[w.ammoKey]||0)<ammoCost){if(!options.silent)toast('Not enough ammunition for every shot in this volley.');return false;}
  const target=getUnitAt(x,y),targetName=target?TYPES[target.type].name:'',tile=tileAt(x,y);if(target&&target.team===u.team)return false;const pts=lineTiles(u.x,u.y,x,y),firstTree=pts.slice(1,-1).find(([tx,ty])=>tileAt(tx,ty)?.terrain==='tree');const longRange=d>w.range,excess=Math.max(0,d-w.range),accuracy=longRange?Math.max(.15,.55-.17*(excess-1)):1,longRangeDamage=longRange?Math.max(.35,1-.28*excess):1;
  if(w.ammoKey&&ammoCost>0)u.ammo[w.ammoKey]=Math.max(0,(u.ammo[w.ammoKey]||0)-ammoCost);if(w.cooldown)u.cooldowns[w.id]=w.cooldown;if(!ambush){u.attacksLeft--;u.attackUsed=true;}u.entrenched=false;state.volleyBusy=true;const volleyToken=state.volleyToken=(state.volleyToken||0)+1;net.volleyStartedAt=net.active&&net.host?Date.now():0;net.volleyCompletion=onComplete;let shot=0,total=0,hits=0,misses=0,blocked=0,treeDamage=0;const targetId=target?.id||null;const medalMult=1+(u.medals||0)*.1;
@@ -717,7 +893,7 @@ function attackTile(u,w,x,y,ai=false,options={}){
  fireOne();return true;
 }
 function processCaptureReadiness(){for(const u of state.units.filter(v=>v.team==='blue'&&TYPES[v.type].capture)){const target=state.buildings.find(b=>b.owner!=='blue'&&dist(u,b)===1)||state.units.find(v=>v.team==='red'&&v.surrendered&&dist(u,v)===1);if(target&&u.captureReadyTurn===null){u.captureReadyTurn=state.turn+1;u.captureTargetId=target.id;addFloat(u.x,u.y,'HOLD POSITION','#e6ce93');}else if(!target){u.captureReadyTurn=null;u.captureTargetId=null;}}}
-function captureTarget(u,target){if(net.active&&!net.host){sendLanCommand('capture',{unitId:u?.id,targetId:target?.id});return true;}if(net.active&&!playerCanAct())return false;if(!u||!target||(net.active&&u.playerId!==activePlayerId())||!TYPES[u.type].capture||state.phase!=='player')return false;if(dist(u,target)!==1){toast('Stand on a tile beside the target to capture it.');return false;}if(u.captureReadyTurn===null||u.captureReadyTurn>state.turn||u.captureTargetId!==target.id){toast('Stay adjacent until your next turn, then issue Capture.');return false;}if(target.owner==='blue'||target.team==='blue'){toast('This target is already friendly.');return false;}if(target.kind){target.owner='blue';target.playerOwner=activePlayerId();target.resupplyUsed=false;log(`${target.name} captured! Its income and supply stock are now available.`,'good');}else if(target.surrendered){target.team='blue';target.playerId=activePlayerId();target.surrendered=false;target.morale=150;target.pinnedTurns=0;target.immobilizedTurns=0;target.movesLeft=0;target.attacksLeft=0;target.captureReadyTurn=null;target.captureTargetId=null;log(`${TYPES[target.type].name} captured. It retains ${target.hp}/${target.maxHp} HP and morale is restored to 150%.`,'good');addFloat(target.x,target.y,'VEHICLE CAPTURED','#8ed0a2');}
+function captureTarget(u,target){if(net.active&&!net.host){return sendLanCommand('capture',{unitId:u?.id,targetId:target?.id});}if(net.active&&!playerCanAct())return false;if(!u||!target||(net.active&&u.playerId!==activePlayerId())||!TYPES[u.type].capture||state.phase!=='player')return false;if(dist(u,target)!==1){toast('Stand on a tile beside the target to capture it.');return false;}if(u.captureReadyTurn===null||u.captureReadyTurn>state.turn||u.captureTargetId!==target.id){toast('Stay adjacent until your next turn, then issue Capture.');return false;}if(target.owner==='blue'||target.team==='blue'){toast('This target is already friendly.');return false;}if(target.kind){target.owner='blue';target.playerOwner=activePlayerId();target.resupplyUsed=false;log(`${target.name} captured! Its income and supply stock are now available.`,'good');}else if(target.surrendered){target.team='blue';target.playerId=activePlayerId();target.surrendered=false;target.morale=150;target.pinnedTurns=0;target.immobilizedTurns=0;target.movesLeft=0;target.attacksLeft=0;target.captureReadyTurn=null;target.captureTargetId=null;log(`${TYPES[target.type].name} captured. It retains ${target.hp}/${target.maxHp} HP and morale is restored to 150%.`,'good');addFloat(target.x,target.y,'VEHICLE CAPTURED','#8ed0a2');}
  u.captureReadyTurn=null;u.captureTargetId=null;addAnim({kind:'capture',x:target.x,y:target.y,color:'#79c6df',label:'CAPTURED',duration:760});toast('Capture successful.');checkVictory();renderAll();draw();return true;}
 function endPlayerTurnLocal(){if(!state||state.phase!=='player'||state.gameOver||state.volleyBusy)return;processCaptureReadiness();endTeamTurn('blue');state.phase='enemy';$('endTurnBtn').disabled=true;log('All allied players are ready. Enemy commander taking command.');addAnim({kind:'turn',text:'ENEMY COMMANDER',color:'#e99a8b',duration:650});startTeamTurn('red');if(net.active)updateLanRound('enemy');renderAll();enemyTurn();}
 function endPlayerTurn(){if(!state||state.phase!=='player'||state.gameOver||state.volleyBusy)return;if(net.active){if(playerById(net.playerId)?.ready){toast('You are already ready. Waiting for allies.');return;}requestLanReady('player');return;}endPlayerTurnLocal();}
@@ -783,7 +959,7 @@ function recruit(building,type){if(net.active&&!net.host){sendLanCommand('recrui
 function capacityFor(target,key){if(TYPES[target.type].class==='Logistics')return TYPES[target.type].supplyStock?.[key]||0;return weaponsOf(target).filter(w=>w.ammoKey===key).reduce((m,w)=>Math.max(m,w.capacity),0);}
 function supplyHealAmount(target){if(!isVehicle(target))return 25;switch(TYPES[target.type].armor){case 1:return 100;case 2:return 75;case 3:return 25;case 4:case 5:return 10;default:return 50;}}
 function resupplyTarget(source,target){
- if(net.active&&!net.host){sendLanCommand('resupply',{sourceId:source?.id,targetId:target?.id});return true;}
+ if(net.active&&!net.host){return sendLanCommand('resupply',{sourceId:source?.id,targetId:target?.id});}
  if(net.active&&!playerCanAct())return false;
  if(!source||!target||target.team!=='blue'||source.id===target.id)return false;
  if(source.kind&&source.resupplyUsed){toast('This building has already resupplied one unit this turn.');return false;}
@@ -804,13 +980,13 @@ function resupplyTarget(source,target){
  if(supplied){if(source.kind)source.resupplyUsed=true;else source.resupplied=true;}
  toast(supplied?`Selected unit resupplied · +${healAmount} HP · ${transferred} supplies.`:'No supplies needed or available.');selected=target.id;selectedBuilding=null;mode='move';renderAll();draw();return supplied;
 }
-function repairTarget(engineer,target){if(net.active&&!net.host){sendLanCommand('repair',{unitId:engineer?.id,targetId:target?.id});return true;}if(net.active&&!playerCanAct())return false;if(net.active&&engineer?.playerId!==activePlayerId())return false;if(!engineer||engineer.type!=='engineer'||state.phase!=='player'||engineer.team!=='blue')return false;if(engineer.repairUsed){toast('These engineers have already repaired a unit this turn.');return false;}if(!target||target.team!=='blue'||!isVehicle(target)||dist(engineer,target)>1){toast('Select an adjacent friendly vehicle to repair.');return false;}const healed=Math.min(50,Math.max(0,target.maxHp-target.hp));if(healed<=0){toast('That vehicle does not need repairs.');return false;}target.hp+=healed;engineer.repairUsed=true;addAnim({kind:'resupply',from:{x:engineer.x,y:engineer.y},to:{x:target.x,y:target.y},text:`+${healed}`,duration:560});addFloat(target.x,target.y,`+${healed} REPAIR`,'#8dc7d7');log(`Combat Engineers repaired ${TYPES[target.type].name} for ${healed} HP. Repair is a fixed amount and does not use supply healing modifiers.`,'good');selected=target.id;selectedBuilding=null;mode='move';renderAll();draw();return true;}
+function repairTarget(engineer,target){if(net.active&&!net.host){return sendLanCommand('repair',{unitId:engineer?.id,targetId:target?.id});}if(net.active&&!playerCanAct())return false;if(net.active&&engineer?.playerId!==activePlayerId())return false;if(!engineer||engineer.type!=='engineer'||state.phase!=='player'||engineer.team!=='blue')return false;if(engineer.repairUsed){toast('These engineers have already repaired a unit this turn.');return false;}if(!target||target.team!=='blue'||!isVehicle(target)||dist(engineer,target)>1){toast('Select an adjacent friendly vehicle to repair.');return false;}const healed=Math.min(50,Math.max(0,target.maxHp-target.hp));if(healed<=0){toast('That vehicle does not need repairs.');return false;}target.hp+=healed;engineer.repairUsed=true;addAnim({kind:'resupply',from:{x:engineer.x,y:engineer.y},to:{x:target.x,y:target.y},text:`+${healed}`,duration:560});addFloat(target.x,target.y,`+${healed} REPAIR`,'#8dc7d7');log(`Combat Engineers repaired ${TYPES[target.type].name} for ${healed} HP. Repair is a fixed amount and does not use supply healing modifiers.`,'good');selected=target.id;selectedBuilding=null;mode='move';renderAll();draw();return true;}
 function entrenchUnit(u){if(net.active&&!net.host){sendLanCommand('entrench',{unitId:u?.id});return;}if(net.active&&!playerCanAct())return;if(!u||u.team!=='blue'||(net.active&&u.playerId!==activePlayerId()))return;u.entrenched=true;u.movesLeft=0;addAnim({kind:'entrench',x:u.x,y:u.y,duration:520});addFloat(u.x,u.y,'ENTRENCHED',playerColor(u.playerId));log(`${TYPES[u.type].name} entrenched.`,'good');renderAll();draw();}
 function selfResupply(u){if(net.active&&!net.host){sendLanCommand('self-resupply',{unitId:u?.id});return;}if(net.active&&!playerCanAct())return;if(net.active&&u.playerId!==activePlayerId())return;if(u.selfResupplied){toast('Personal reserve already used this turn.');return;}let amount=0;for(const w of weaponsOf(u)){const k=w.ammoKey,reserve=u.reserve?.[k]||0,cur=u.ammo[k]||0,need=Math.max(0,w.capacity-cur),give=Math.min(need,reserve,w.count);if(give>0){u.ammo[k]=cur+give;u.reserve[k]-=give;amount+=give;}}u.selfResupplied=true;if(amount)addFloat(u.x,u.y,`+${amount} RESERVE`,'#d7c58e');log(`${TYPES[u.type].name} used ${amount} unit(s) from its personal reserve.`,'good');renderAll();draw();}
 function beginBattleLocal(){if(!state||state.phase!=='deploy')return;if(!state.units.some(u=>u.team==='blue')){toast('Deploy at least one unit before starting.');return;}if(net.active){const missing=net.players.filter(pl=>pl.connected&&!state.units.some(u=>u.team==='blue'&&u.playerId===pl.id));if(missing.length){toast(`Every player must deploy at least one unit. Missing: ${missing.map(p=>p.name).join(', ')}.`);net.pendingAllReadyPhase=null;net.localReady=false;updateLanRound('deploy');renderAll();return;}}state.phase='player';mode='move';deploySelectedType=null;state.money=getPlayerFunds(net.hostId||activePlayerId());log('Deployment complete. Allied forces begin the battle with individual field budgets.','good');$('mapHint').textContent='Drag to pan up to 10 tiles beyond the map · Pinch or use ± to zoom · Tap units, tiles and targets';addAnim({kind:'turn',text:'BATTLE BEGINS',color:'#91c7a2',duration:650});if(net.active)updateLanRound('player');renderAll();draw();}
 function beginBattle(){if(!state||state.phase!=='deploy')return;if(net.active){if(playerById(net.playerId)?.ready){toast('You are already ready.');return;}requestLanReady('deploy');return;}beginBattleLocal();}
 function deployUnit(type,x,y,ownerId=activePlayerId()){
- if(net.active&&!net.host){sendLanCommand('deploy',{unitType:type,x,y});return true;}if(net.active&&!playerCanAct(ownerId))return false;if(state.phase!=='deploy'||!type)return false;const t=TYPES[type];if(!t||!techUnlocked(type)){toast('Unit is not available in your research.');return false;}if(x>=state.deployZone){toast(`Deploy within the first ${state.deployZone} columns.`);return false;}if(net.active){const zone=playerZone(ownerId);if(y<zone.y0||y>=zone.y1){toast(`Deploy inside ${playerName(ownerId)}'s assigned zone.`);return false;}}if(!inBounds(x,y)||getUnitAt(x,y)||getBuildingAt(x,y)||tileAt(x,y).terrain==='tree'){toast('Choose a clear deployment tile.');return false;}const funds=getPlayerDeployFunds(ownerId);if(funds<t.price){toast('Not enough deployment funds.');return false;}setPlayerDeployFunds(ownerId,funds-t.price);const u=unit('p'+state.nextId++,type,'blue',x,y);u.playerId=ownerId;state.units.push(u);deploySelectedType=type;addAnim({kind:'spawn',unitId:u.id,duration:480});addFloat(x,y,'DEPLOYED',playerColor(ownerId));log(`${playerName(ownerId)} deployed ${t.name} at ${x+1}, ${y+1}.`,'good');renderAll();draw();return true;}
+ if(net.active&&!net.host){return sendLanCommand('deploy',{unitType:type,x,y});}if(net.active&&!playerCanAct(ownerId))return false;if(state.phase!=='deploy'||!type)return false;const t=TYPES[type];if(!t||!techUnlocked(type)){toast('Unit is not available in your research.');return false;}if(x>=state.deployZone){toast(`Deploy within the first ${state.deployZone} columns.`);return false;}if(net.active){const zone=playerZone(ownerId);if(y<zone.y0||y>=zone.y1){toast(`Deploy inside ${playerName(ownerId)}'s assigned zone.`);return false;}}if(!inBounds(x,y)||getUnitAt(x,y)||getBuildingAt(x,y)||tileAt(x,y).terrain==='tree'){toast('Choose a clear deployment tile.');return false;}const funds=getPlayerDeployFunds(ownerId);if(funds<t.price){toast('Not enough deployment funds.');return false;}setPlayerDeployFunds(ownerId,funds-t.price);const u=unit('p'+state.nextId++,type,'blue',x,y);u.playerId=ownerId;state.units.push(u);deploySelectedType=type;addAnim({kind:'spawn',unitId:u.id,duration:480});addFloat(x,y,'DEPLOYED',playerColor(ownerId));log(`${playerName(ownerId)} deployed ${t.name} at ${x+1}, ${y+1}.`,'good');renderAll();draw();return true;}
 function checkVictory(){if(!state||state.phase==='complete'||state.phase==='defeat')return;const level=state.level;let won=false;if(level.victory==='eliminate')won=!state.units.some(u=>u.team==='red'&&!u.surrendered);else if(level.victory==='capture'){const target=state.buildings.find(b=>level.targetBuilding==='central'?b.name==='Central Outpost':b.name===level.targetBuilding);won=!!target&&target.owner==='blue';}
  if(won){state.phase='complete';if(!state.missionRewarded){if(!net.active||net.host)profile.techMoney+=level.reward;state.missionRewarded=true;if(!profile.completedLevels.includes(level.id))profile.completedLevels.push(level.id);}openMissionResult(true);renderAll();}else if(!state.units.some(u=>u.team==='blue'&&!u.surrendered)){state.phase='defeat';openMissionResult(false);renderAll();}}
 function checkDefeat(){if(state&&state.phase!=='deploy'&&!state.units.some(u=>u.team==='blue'&&!u.surrendered)){state.phase='defeat';openMissionResult(false);}}
