@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#151d24">
-<title>Trenchline — WW1 to WW2 Grid Command · Build 2026.12.30.5</title>
+<title>Trenchline — WW1 to WW2 Grid Command · Build 2027.01.01.1</title>
 <style>
 :root{--bg:#11191e;--panel:#1b272d;--panel2:#223139;--line:#35454d;--text:#e9eee9;--muted:#9aabae;--gold:#dfb66a;--blue:#6db7d4;--red:#d77e75;--green:#8ebc8d;--shadow:0 12px 32px #0006;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text)}button{font:inherit;color:inherit;border:1px solid var(--line);background:#293940;border-radius:9px;padding:9px 11px;cursor:pointer;transition:background .12s,border-color .12s,transform .12s}button:hover{background:#344850;border-color:#58717c}button:active{transform:translateY(1px)}button:disabled{opacity:.38;cursor:not-allowed;transform:none}.primary{background:#3a5961;border-color:#527780}.gold{background:#655033;border-color:#927347}.danger{background:#563b3b;border-color:#87524e}.small{padding:6px 8px;font-size:12px}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}
@@ -145,6 +145,83 @@
  body.multiplayer-active .top-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
+
+/* Research UX refresh: branch lanes, explicit prerequisites, and draggable canvas. */
+.research-guide{display:flex;flex-wrap:wrap;gap:7px 15px;padding:10px 12px;margin:0 0 12px;border:1px solid #43584e;border-radius:9px;background:#1a2a27;color:#c3d1c8;font-size:10px;line-height:1.45}
+.research-guide strong{color:#e6c982;letter-spacing:.04em;margin-right:5px}
+.research-guide span{color:#aebdb4}
+.research-controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:0 0 11px}
+.research-search-wrap,.research-era-wrap{display:flex;flex-direction:column;gap:5px;min-width:190px}
+.research-era-wrap{min-width:135px}
+.research-search-wrap span,.research-era-wrap span{font-size:9px;letter-spacing:.11em;color:#aab9b2}
+.research-search-wrap input,.research-era-wrap select{min-height:38px;border:1px solid #435960;background:#142127;color:#eef2e9;border-radius:8px;padding:8px 10px;font:inherit;font-size:12px;min-width:0}
+.research-search-wrap{flex:1;max-width:380px}
+.research-controls .tech-tree-legend{margin-left:auto;align-self:center}
+.research-workspace{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:12px;align-items:start}
+.research-tree-panel{min-width:0}
+.tech-tree-intro{align-items:flex-start;margin:0 0 8px}
+.tech-tree-scroll{max-height:min(70vh,790px);cursor:grab;touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none}
+.tech-tree-scroll.panning{cursor:grabbing;scroll-behavior:auto}
+.tech-tree-scroll:focus-visible{outline:2px solid #d6bd7e;outline-offset:2px}
+.tech-tree-board{background-color:#0e1720}
+.tech-lane-bg{position:absolute;left:8px;right:8px;border:1px solid #2b403c;border-radius:10px;background:linear-gradient(90deg,#172722aa,#18242aaa);pointer-events:none}
+.tech-lane-bg.alt{background:linear-gradient(90deg,#17232aaa,#1a2930aa);border-color:#2d3d47}
+.tech-lane-label{position:absolute;left:10px;top:7px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:850;color:#c6d4c5}
+.tech-lane-label span{margin-left:8px;font-size:8px;letter-spacing:.04em;text-transform:none;font-weight:500;color:#829791}
+.tech-column-label{position:absolute;top:18px;width:210px;color:#718783;font-size:8px;letter-spacing:.13em;font-weight:800;pointer-events:none}
+.tech-tree-links path{stroke:#50665e;stroke-width:2;opacity:.62;fill:none;stroke-linecap:round}
+.tech-tree-links path.ready-link{stroke:#d2ae66;opacity:.9;stroke-width:2.5}
+.tech-tree-links path.done-link{stroke:#9cbe63;opacity:1;stroke-width:3}
+.tech-tree-links path.filtered-out{opacity:.10}
+.tech-node{width:210px;min-height:108px;padding:19px 9px 8px 42px;border-radius:9px;z-index:1;gap:4px}
+.tech-node .node-state{top:5px;right:7px;max-width:155px;text-align:right;font-size:7px;letter-spacing:.055em}
+.tech-node .node-era{font-size:8px}
+.tech-node .node-name{font-size:11px}
+.tech-node .node-sub{font-size:9px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tech-node.selected{outline:2px solid #e6cc88;outline-offset:2px;z-index:3;box-shadow:0 0 0 4px #d9b8662b,0 6px 15px #0008}
+.tech-node.available .node-symbol{background:#52794e;border-color:#a6cf8c}
+.tech-node.filtered-out{opacity:.20;filter:grayscale(.75);pointer-events:none}
+.tech-filter-count{font-size:9px;color:#80958d;padding:6px 2px}
+.research-detail{position:sticky;top:10px;min-width:0;max-height:min(70vh,790px);overflow:auto;border:1px solid #485d54;border-radius:12px;background:linear-gradient(160deg,#22332f,#17252a);padding:13px;box-shadow:0 7px 18px #0004}
+.research-detail-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.tech-detail-state{font-size:8px;letter-spacing:.06em;font-weight:850;border-radius:99px;padding:5px 8px;border:1px solid #5a6862;background:#303b3a;color:#c5d0ca}
+.tech-detail-state.ready{background:#314b35;border-color:#77996c;color:#c9e6b7}
+.tech-detail-state.done{background:#3c5738;border-color:#8eb36e;color:#dbf0bc}
+.tech-detail-state.locked{background:#493b2d;border-color:#8a7047;color:#e5c78b}
+.research-detail h2{font-size:19px;line-height:1.15;margin:0 0 5px;color:#f0f1e8}
+.tech-detail-branch{font-size:10px;color:#9eafa5}
+.tech-detail-branch b{color:#e7c984}
+.tech-detail-description{font-size:11px;line-height:1.5;color:#d0d9d2;margin:10px 0}
+.tech-detail-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.tech-detail-stats>div{background:#142126;border:1px solid #344843;border-radius:7px;padding:7px 6px;min-width:0}
+.tech-detail-stats small{display:block;color:#83988f;font-size:7px;letter-spacing:.08em}
+.tech-detail-stats b{display:block;color:#e8e9de;font-size:10px;margin-top:3px;overflow-wrap:anywhere}
+.tech-detail-block{border-top:1px solid #3b4e48;margin-top:12px;padding-top:9px}
+.tech-detail-block h3{display:flex;justify-content:space-between;gap:7px;margin:0 0 7px;font-size:9px;letter-spacing:.1em;color:#d6c18c}
+.tech-detail-block h3 span{font-size:8px;color:#9aa99e;letter-spacing:.03em}
+.tech-prereq,.tech-next{width:100%;display:flex;align-items:center;gap:8px;text-align:left;background:#1d302d;border:1px solid #526b5b;padding:8px;margin:5px 0;border-radius:7px;min-height:42px}
+.tech-prereq.missing{background:#322c25;border-color:#705b3d}
+.prereq-mark{width:19px;height:19px;display:grid;place-items:center;flex:none;border-radius:50%;background:#405b42;color:#d5e6bf;font-weight:900}
+.tech-prereq.missing .prereq-mark{background:#624a2d;color:#f0ce8b}
+.tech-prereq span:nth-child(2){min-width:0;flex:1}
+.tech-prereq b,.tech-next span{display:block;font-size:10px;color:#e1e9df}
+.tech-prereq small,.tech-next small{display:block;font-size:8px;color:#9daf9f;margin-top:2px}
+.prereq-view{font-size:8px;color:#d8bf80}
+.tech-next{justify-content:space-between}
+.tech-next span{min-width:0}
+.tech-no-req{font-size:10px;color:#9caca4;line-height:1.45;padding:7px;background:#1a2929;border-radius:6px}
+.tech-reward{display:flex;align-items:center;gap:7px;color:#dfe9dc;font-size:10px;padding:5px 2px}
+.tech-reward span{color:#b7d58d;font-size:14px;font-weight:900}
+.tech-era-requirement{display:flex;gap:7px;align-items:flex-start;font-size:9px;line-height:1.45;color:#e0c58c;padding:8px;background:#322d24;border-radius:7px}
+.tech-era-requirement.met{background:#1e3028;color:#b9d8b8}
+.tech-era-requirement span{font-weight:900;flex:none}
+.tech-research-blocker{font-size:10px;line-height:1.45;color:#e1c48b;border:1px solid #6f5939;background:#342c22;border-radius:7px;padding:8px;margin-top:12px}
+.tech-research-blocker.ready{color:#c3dfb4;border-color:#58734e;background:#24372a}
+.tech-research-now{width:100%;min-height:42px;margin-top:8px;font-weight:800}
+@media(max-width:1050px){.research-workspace{grid-template-columns:minmax(0,1fr) 270px;gap:8px}.research-detail{padding:10px}}
+@media(max-width:760px){.research-workspace{grid-template-columns:minmax(0,1fr)}.research-detail{position:relative;top:auto;max-height:none}.tech-tree-scroll{max-height:58vh}.research-controls{align-items:stretch}.research-search-wrap{max-width:none;flex-basis:100%}.research-era-wrap{flex:1}.research-controls .tech-tree-legend{margin-left:0;width:100%}.research-guide{display:grid;grid-template-columns:1fr 1fr}.tech-detail-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){.research-guide{grid-template-columns:1fr}.tech-detail-stats small{font-size:6px}.tech-detail-stats b{font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -156,7 +233,7 @@
     </header>
     <nav class="menu-nav"><button data-menu-tab="campaigns" class="active">Campaigns</button><button data-menu-tab="research">Research</button><button data-menu-tab="saves">Manual saves</button><button data-menu-tab="multiplayer">Browser multiplayer</button></nav>
     <main id="menuContent" class="menu-content"></main>
-    <footer class="menu-note">Manual progression only. Save slots store tech credits, researched technology, deployment budget upgrades and campaign completion. They never store battlefield positions, active units, mission money or the current turn.<div class="build-stamp">GAME BUILD <b>2026.12.30.5</b> · MULTIPLAYER PROTOCOL <b>13</b></div></footer>
+    <footer class="menu-note">Manual progression only. Save slots store tech credits, researched technology, deployment budget upgrades and campaign completion. They never store battlefield positions, active units, mission money or the current turn.<div class="build-stamp">GAME BUILD <b>2027.01.01.1</b> · MULTIPLAYER PROTOCOL <b>13</b></div></footer>
   </div>
 </div>
 <div id="gameShell" class="hidden">
@@ -183,7 +260,7 @@
       <section class="card log-card"><div class="card-head"><h3>FIELD REPORT</h3><button class="small" id="clearLogBtn">Clear</button></div><div class="log" id="log"></div></section>
     </aside>
   </main>
-  <footer class="footerbar"><span>BUILD 2026.12.30.5 · MP PROTOCOL 13</span><span id="statusText">Awaiting orders</span></footer>
+  <footer class="footerbar"><span>BUILD 2027.01.01.1 · MP PROTOCOL 13</span><span id="statusText">Awaiting orders</span></footer>
 </div>
 <div class="overlay" id="modalOverlay"><div class="modal" id="modalContent"></div></div>
 <div class="toast" id="toast"></div>
@@ -356,8 +433,8 @@ CAMPAIGNS.forEach(campaign=>campaign.missions.forEach(mission=>{
 }));
 const supplyKeys=['supplies'];
 const SUPPLY_NAMES={rifle:'Rifle mags',bolt:'Bolt mags',grenade:'Grenades',belt:'MG boxes',mounted_gun:'Mounted-gun boxes',he:'HE shells',ap:'AP shells',tank:'Tank shells',at:'AT shells',at_rifle:'AT rifle rounds',rocket:'Rockets',sniper:'Sniper rounds',smoke:'Smoke grenades',flame:'Flamethrower fuel'};
-let profile=freshProfile(),state=null,selected=null,selectedBuilding=null,selectedTerrain=null,activeWeapon=null,mode='move',localLogClearAt=0,camera={x:0,y:0,tile:42},canvasW=0,canvasH=0,dpr=1,drag=null,pointers=new Map(),pinchStart=null,toastTimer=null,animations=[],animationFrame=0,menuTab='campaigns',deploySelectedType=null;
-const GAME_BUILD_VERSION='2026.12.30.5';
+let profile=freshProfile(),state=null,selected=null,selectedBuilding=null,selectedTerrain=null,activeWeapon=null,mode='move',localLogClearAt=0,camera={x:0,y:0,tile:42},canvasW=0,canvasH=0,dpr=1,drag=null,pointers=new Map(),pinchStart=null,toastTimer=null,animations=[],animationFrame=0,menuTab='campaigns',deploySelectedType=null,researchSelectedTechId='infantry_drill',researchSearch='',researchEraFilter='All';
+const GAME_BUILD_VERSION='2027.01.01.1';
 const MP_PROTOCOL_VERSION=13;
 const net={active:false,host:false,playerId:null,hostId:null,roomCode:null,playerName:'Commander',players:[],cursor:0,snapshotVersion:0,phaseEpoch:0,pollTimer:null,polling:false,executingPlayerId:null,commandQueue:[],processingCommand:false,pendingAllReadyPhase:null,readyQueuedByPlayer:{},ambushChainActive:false,ambushChainStartedAt:0,outboundQueue:Promise.resolve(),snapshotTimer:null,applyingSnapshot:false,localReady:false,gameStarted:false,rewardedMissionId:null,peer:null,hostConn:null,connectionsByPlayer:{},playerToken:null,connectionStatus:'Offline',watchdogTimer:null,lastHostPacketAt:0,lastSyncRequestAt:0,lastHeartbeatSentAt:0,lastReadySentAt:0,pendingCommands:{},nextCommandId:1,lastSnapshotAppliedAt:0,lastCommandAckAt:0,volleyStartedAt:0,volleyCompletion:null,enemyTurnGeneration:0,enemyTurnHeartbeat:0,enemyTurnCursor:0,enemyTurnCurrentUnitId:null,stats:{tx:0,rx:0,txFailed:0,snapshotTx:0,snapshotRx:0,lastTxAt:0,lastRxAt:0,lastAckAt:0},chunkCounter:0,incomingChunks:{},processedRequests:{},activeRequestKey:null};
 const MP_COLORS=['#d9b43a','#929eaa','#63a874','#b66e9e'],MP_COLOR_NAMES=['Yellow','Grey','Green','Purple'];
@@ -983,19 +1060,186 @@ const TECH_TREE_LAYOUT={
  logistics:[0,5],wagon_development:[2,5],supply_truck_development:[4,5],advanced_logistics:[6,5],
  recon:[0,6],radio_recon:[4,6],skirmisher_training:[1,6],sniper_training:[2,6],flamethrower_development:[9,0],bazooka_training:[7,2],rpg_training:[9,2],recoilless_development:[9,5],tank_hunter_doctrine:[10,5],grunt_training:[8,2],carbineer_training:[9,1],medium_armor_plus:[9,4],heavy_armor_plus:[10,4],light_tank_development:[8,5],recon_tank_development:[9,6],sniper_team_training:[10,6]
 };
+function researchStatus(t){
+ const researched=profile.researchedTechs.includes(t.id);
+ const missing=(t.req||[]).filter(id=>!profile.researchedTechs.includes(id));
+ const eraOk=techEraUnlocked(t),creditsOk=profile.techMoney>=t.cost;
+ const available=!researched&&missing.length===0&&eraOk&&creditsOk;
+ let label='LOCKED';
+ if(researched)label='RESEARCHED';
+ else if(!eraOk)label='ERA LOCKED';
+ else if(missing.length)label=`NEEDS ${missing.length} PREREQUISITE${missing.length===1?'':'S'}`;
+ else if(!creditsOk)label=`NEED ${t.cost-profile.techMoney} MORE CREDITS`;
+ else label='AVAILABLE NOW';
+ return {researched,missing,eraOk,creditsOk,available,label};
+}
+function researchEraRequirement(t){
+ if(t.era==='Interwar'){
+  const camp=CAMPAIGNS.find(c=>c.id==='interwar');
+  const names=(camp?.requiresCampaigns||[]).map(id=>CAMPAIGNS.find(c=>c.id===id)?.name||id);
+  return `Complete every mission in ${names.join(' and ')} to unlock Interwar research.`;
+ }
+ if(t.era==='WW2'){
+  const camp=CAMPAIGNS.find(c=>c.id==='ww2');
+  const names=(camp?.requiresCampaigns||[]).map(id=>CAMPAIGNS.find(c=>c.id===id)?.name||id);
+  return `Complete every mission in ${names.join(' and ')} to unlock WW2 research.`;
+ }
+ return 'Available from the start of the WW1 campaign.';
+}
+function researchTechnology(id){
+ const t=TECHS.find(x=>x.id===id);if(!t)return;
+ const st=researchStatus(t);
+ if(st.researched){toast('This technology is already researched.');return;}
+ if(!st.eraOk){toast(researchEraRequirement(t));return;}
+ if(st.missing.length){toast('Research the listed prerequisites first.');return;}
+ if(!st.creditsOk){toast(`You need ${t.cost-profile.techMoney} more tech credits.`);return;}
+ profile.techMoney-=t.cost;profile.researchedTechs.push(t.id);syncLanProfile();
+ toast(`${t.name} researched. ${t.unlocks.length?`Unlocked: ${t.unlocks.map(id=>TYPES[id]?.name||id).join(', ')}.`:'Research effect applied.'}`);
+ renderMenu();
+}
 function renderResearchMenu(){
  const host=$('menuContent');
- const nodeW=184,nodeH=88,stepX=208,stepY=116,padX=22,padY=22;
- const positions={};let maxCol=0,maxRow=0;
- Object.entries(TECH_TREE_LAYOUT).forEach(([id,[col,row]])=>{positions[id]={x:padX+col*stepX,y:padY+row*stepY};maxCol=Math.max(maxCol,col);maxRow=Math.max(maxRow,row);});
- const boardW=padX*2+maxCol*stepX+nodeW+24,boardH=padY*2+maxRow*stepY+nodeH+22;
+ const branchOrder=['Infantry','Support','Artillery','Vehicles','Logistics','Recon','Fortifications','Doctrine'];
+ const branches=[...branchOrder,...[...new Set(TECHS.map(t=>t.branch))].filter(b=>!branchOrder.includes(b))];
+ const techById=new Map(TECHS.map(t=>[t.id,t]));
+ const depthMemo=new Map();
+ function techDepth(id,visiting=new Set()){
+  if(depthMemo.has(id))return depthMemo.get(id);
+  if(visiting.has(id))return 0;
+  const tech=techById.get(id);if(!tech)return 0;
+  const next=new Set(visiting);next.add(id);
+  const depth=tech.req?.length?Math.max(...tech.req.map(req=>techDepth(req,next)))+1:0;
+  depthMemo.set(id,depth);return depth;
+ }
+ TECHS.forEach(t=>techDepth(t.id));
+ const nodeW=210,nodeH=108,colStep=240,nodeStep=122,padX=28,topPad=58,laneGap=16,laneTitle=37;
+ const positions={},lanes=[];let laneTop=topPad,maxDepth=0;
+ branches.forEach((branch,branchIndex)=>{
+  const items=TECHS.filter(t=>t.branch===branch);if(!items.length)return;
+  const grouped=new Map();
+  items.forEach(t=>{const d=techDepth(t.id);maxDepth=Math.max(maxDepth,d);if(!grouped.has(d))grouped.set(d,[]);grouped.get(d).push(t);});
+  const maxStack=Math.max(...[...grouped.values()].map(list=>list.length));
+  const laneHeight=laneTitle+Math.max(1,maxStack)*nodeStep+8;
+  lanes.push({branch,top:laneTop,height:laneHeight,count:items.length,index:branchIndex});
+  [...grouped.entries()].sort((a,b)=>a[0]-b[0]).forEach(([depth,list])=>{
+   list.sort((a,b)=>({WW1:0,Interwar:1,WW2:2}[a.era]??3)-({WW1:0,Interwar:1,WW2:2}[b.era]??3)||TECHS.indexOf(a)-TECHS.indexOf(b));
+   list.forEach((t,stack)=>{positions[t.id]={x:padX+depth*colStep,y:laneTop+laneTitle+stack*nodeStep,depth,branch};});
+  });
+  laneTop+=laneHeight+laneGap;
+ });
+ const boardW=padX*2+maxDepth*colStep+nodeW+30,boardH=laneTop+12;
+ let laneMarkup='';
+ lanes.forEach(l=>{laneMarkup+=`<div class="tech-lane-bg ${l.index%2?'alt':''}" style="top:${l.top}px;height:${l.height}px"><div class="tech-lane-label">${escapeHTML(l.branch)} <span>${l.count} technologies</span></div></div>`;});
+ let columnMarkup='';
+ for(let d=0;d<=maxDepth;d++){
+  const left=padX+d*colStep;
+  const label=d===0?'FOUNDATION':`RESEARCH STEP ${d+1}`;
+  columnMarkup+=`<div class="tech-column-label" style="left:${left}px">${label}</div>`;
+ }
  let paths='';
- TECHS.forEach(t=>{const to=positions[t.id];if(!to)return;t.req.forEach(req=>{const from=positions[req];if(!from)return;const x1=from.x+nodeW,y1=from.y+nodeH/2,x2=to.x,y2=to.y+nodeH/2,mid=x1+(x2-x1)*.52;const done=profile.researchedTechs.includes(req)&&profile.researchedTechs.includes(t.id);paths+=`<path class="${done?'done-link':''}" d="M ${x1} ${y1} H ${mid} V ${y2} H ${x2}"/>`;});});
+ TECHS.forEach(t=>{
+  const to=positions[t.id];if(!to)return;
+  (t.req||[]).forEach(req=>{
+   const from=positions[req];if(!from)return;
+   const x1=from.x+nodeW,y1=from.y+nodeH/2,x2=to.x,y2=to.y+nodeH/2;
+   const parentDone=profile.researchedTechs.includes(req),childDone=profile.researchedTechs.includes(t.id);
+   const cls=parentDone&&childDone?'done-link':parentDone?'ready-link':'pending-link';
+   paths+=`<path class="${cls}" data-from="${req}" data-to="${t.id}" d="M ${x1} ${y1} C ${x1+48} ${y1}, ${x2-48} ${y2}, ${x2} ${y2}"/>`;
+  });
+ });
  let nodes='';
- TECHS.forEach((t,index)=>{const p=positions[t.id]||{x:padX+Math.floor(index/11)*stepX,y:padY+(index%11)*stepY};const done=profile.researchedTechs.includes(t.id),reqOk=t.req.every(r=>profile.researchedTechs.includes(r)),eraOk=techEraUnlocked(t),canBuy=!done&&reqOk&&eraOk&&profile.techMoney>=t.cost;const disabled=done||!reqOk||!eraOk||profile.techMoney<t.cost;const rewards=t.unlocks.length?t.unlocks.map(id=>TYPES[id]?.name||id).join(', '):'Doctrine / capability';const requirements=t.req.length?t.req.map(id=>TECHS.find(z=>z.id===id)?.name||id).join(' + '):'Starting technology';nodes+=`<button class="tech-node ${done?'done':''} ${canBuy?'available':''} ${disabled&&!done?'locked':''}" style="left:${p.x}px;top:${p.y}px" data-research="${t.id}" ${disabled?'disabled':''} title="${t.desc}&#10;Requires: ${requirements}&#10;Unlocks: ${rewards}"><span class="node-symbol">${done?'✓':t.era==='WW2'?'Ⅱ':t.era==='Interwar'?'↗':'+'}</span><span class="node-state">${done?'RESEARCHED':!eraOk?'ERA LOCKED':!reqOk?'LOCKED':'NODE '+String(index+1).padStart(2,'0')}</span><span class="node-era">${t.era||'WW1'} · ${t.branch}</span><span class="node-name">${t.name}</span><span class="node-sub">${t.unlocks.length?'Unlocks '+rewards:'Doctrine / capability'}</span><span class="node-cost">${done?'Completed':`${t.cost} tech credits`}</span></button>`;});
- host.innerHTML=`<div class="menu-section-title"><div><h1>Research & Force Development</h1><p>Follow the connected technology routes. Prerequisite lines show the order required to unlock later units. Research is performed only between missions.</p></div></div><div class="deploy-budget"><div><div class="tiny">CURRENT DEPLOYMENT BUDGET BONUS</div><strong>+${profile.deploymentBonus} field funds</strong><div class="tiny">Applied to deployment-only missions.</div></div><button class="gold" id="buyDeployBonus" ${profile.deploymentBonus>=200||profile.techMoney<60+profile.deploymentBonus/5?'disabled':''}>Increase by 25 · ${60+profile.deploymentBonus/5} tech</button></div><div class="research-progress"><div class="profile-chip">TECH CREDITS <b>${profile.techMoney} ◆</b></div><div class="profile-chip">RESEARCHED <b>${profile.researchedTechs.length}/${TECHS.length}</b></div><div class="profile-chip">UNLOCKED UNIT TYPES <b>${Object.keys(TYPES).filter(techUnlocked).length}</b></div></div><div class="tech-tree-intro"><div><strong style="font-size:13px">Technology network · 1914–1945</strong><div class="tiny">Scroll horizontally and vertically to inspect the full tree. Select a lit node to research it.</div></div><div class="tech-tree-legend"><span><i class="tech-legend-dot"></i> Locked</span><span><i class="tech-legend-dot available"></i> Researchable</span><span><i class="tech-legend-dot done"></i> Completed</span></div></div><div class="tech-tree-scroll"><div class="tech-tree-board" style="width:${boardW}px;height:${boardH}px"><svg class="tech-tree-links" viewBox="0 0 ${boardW} ${boardH}" aria-hidden="true">${paths}</svg>${nodes}</div></div><div class="tech-map-caption">Anti-tank evolution: Anti-tank Rifle → Anti-tank Gun → Mobile Anti-tank Truck → Anti-Tank Destroyer. Recon Tank requires Light Tank Development and Medium Armor Design. Logistics: Military Logistics → Wagon Development → Supply Truck Development → Tracked and Wheeled Supply Carriers.</div>`;
+ TECHS.forEach((t,index)=>{
+  const pos=positions[t.id];if(!pos)return;
+  const st=researchStatus(t);
+  const rewards=t.unlocks.length?t.unlocks.map(id=>TYPES[id]?.name||id).join(', '):'Doctrine / capability';
+  const requirements=t.req.length?t.req.map(id=>techById.get(id)?.name||id).join(' + '):'No technology prerequisite';
+  const searchText=[t.name,t.branch,t.era,t.desc,rewards,requirements].join(' ').toLowerCase();
+  const nodeSub=t.unlocks.length?`Unlocks ${rewards}`:t.desc;
+  nodes+=`<button type="button" class="tech-node ${st.researched?'done':''} ${st.available?'available':''} ${!st.researched&&!st.available?'locked':''} ${researchSelectedTechId===t.id?'selected':''}" style="left:${pos.x}px;top:${pos.y}px" data-research="${t.id}" data-era="${t.era||'WW1'}" data-search="${escapeHTML(searchText)}" aria-pressed="${researchSelectedTechId===t.id}" aria-label="${escapeHTML(t.name)} · ${escapeHTML(st.label)} · ${t.cost} tech credits" title="Select to inspect requirements and unlocks"><span class="node-symbol">${st.researched?'✓':st.available?'!':t.era==='WW2'?'Ⅱ':t.era==='Interwar'?'↗':'+'}</span><span class="node-state">${escapeHTML(st.label)}</span><span class="node-era">${escapeHTML(t.era||'WW1')} · ${escapeHTML(t.branch)}</span><span class="node-name">${escapeHTML(t.name)}</span><span class="node-sub">${escapeHTML(nodeSub)}</span><span class="node-cost">${st.researched?'Completed':`${t.cost} tech credits`}</span></button>`;
+ });
+ const defaultTech=TECHS.find(t=>researchStatus(t).available)||TECHS[0];
+ if(!TECHS.some(t=>t.id===researchSelectedTechId))researchSelectedTechId=defaultTech?.id||null;
+ const availableCount=TECHS.filter(t=>researchStatus(t).available).length;
+ const eraOptions=['All','WW1','Interwar','WW2'].map(e=>`<option value="${e}" ${researchEraFilter===e?'selected':''}>${e==='All'?'All eras':e}</option>`).join('');
+ host.innerHTML=`
+ <div class="menu-section-title"><div><h1>Research & Force Development</h1><p>Every technology shows what it unlocks, exactly what must be researched first, and why it may still be locked.</p></div></div>
+ <div class="deploy-budget"><div><div class="tiny">CURRENT DEPLOYMENT BUDGET BONUS</div><strong>+${profile.deploymentBonus} field funds</strong><div class="tiny">Applied to deployment-only missions.</div></div><button class="gold" id="buyDeployBonus" ${profile.deploymentBonus>=200||profile.techMoney<60+profile.deploymentBonus/5?'disabled':''}>Increase by 25 · ${60+profile.deploymentBonus/5} tech</button></div>
+ <div class="research-progress"><div class="profile-chip">TECH CREDITS <b>${profile.techMoney} ◆</b></div><div class="profile-chip">RESEARCHED <b>${profile.researchedTechs.length}/${TECHS.length}</b></div><div class="profile-chip">AVAILABLE NOW <b>${availableCount}</b></div><div class="profile-chip">UNLOCKED UNIT TYPES <b>${Object.keys(TYPES).filter(techUnlocked).length}</b></div></div>
+ <div class="research-guide"><strong>How research works</strong><span>1. Select any node, including locked ones.</span><span>2. Read <b>Required first</b> — every listed technology is mandatory.</span><span>3. Meet the era requirement and have enough tech credits.</span><span>4. Press <b>Research now</b>. New units become available for future missions.</span></div>
+ <div class="research-controls"><label class="research-search-wrap"><span>FIND TECHNOLOGY</span><input id="researchSearch" type="search" value="${escapeHTML(researchSearch)}" placeholder="Search names, branches or unlocks…" autocomplete="off"></label><label class="research-era-wrap"><span>ERA FILTER</span><select id="researchEraFilter">${eraOptions}</select></label><div class="tech-tree-legend"><span><i class="tech-legend-dot"></i> Locked</span><span><i class="tech-legend-dot available"></i> Available now</span><span><i class="tech-legend-dot done"></i> Researched</span></div></div>
+ <div class="research-workspace"><section class="research-tree-panel"><div class="tech-tree-intro"><div><strong style="font-size:13px">Technology network · 1914–1945</strong><div class="tiny">Branches are grouped into lanes. Prerequisite arrows point from required research to the technology it enables.</div></div><div class="tiny">Hold and drag with either mouse button to pan · Wheel / touchpad scrolls · Swipe on touchscreens</div></div>
+ <div class="tech-tree-scroll" id="techTreeScroll" role="region" tabindex="0" aria-label="Technology tree canvas. Use arrow keys or Page Up and Page Down to pan."><div class="tech-tree-board" style="width:${boardW}px;height:${boardH}px">${laneMarkup}${columnMarkup}<svg class="tech-tree-links" viewBox="0 0 ${boardW} ${boardH}" aria-hidden="true">${paths}</svg>${nodes}</div></div><div class="tech-filter-count" id="techFilterCount">Showing ${TECHS.length} of ${TECHS.length} technologies. Select a node to inspect it.</div></section>
+ <aside class="research-detail" id="researchDetail" aria-live="polite"></aside></div>
+ <div class="tech-map-caption">Requirement rule: multiple prerequisite technologies are an AND condition — all must be researched. Era access is separate: Interwar requires completion of its prerequisite campaigns, and WW2 requires completion of Between Wars.</div>`;
  const buy=host.querySelector('#buyDeployBonus');if(buy)buy.onclick=()=>{const cost=60+profile.deploymentBonus/5;if(profile.deploymentBonus>=200||profile.techMoney<cost)return;profile.techMoney-=cost;profile.deploymentBonus+=25;syncLanProfile();toast('Deployment budget increased by 25. Save your profile manually to keep it.');renderMenu();};
- host.querySelectorAll('[data-research]').forEach(b=>b.onclick=()=>{const t=TECHS.find(x=>x.id===b.dataset.research);if(!t||profile.researchedTechs.includes(t.id)||!techEraUnlocked(t)||!t.req.every(r=>profile.researchedTechs.includes(r))||profile.techMoney<t.cost)return;profile.techMoney-=t.cost;profile.researchedTechs.push(t.id);syncLanProfile();toast(`${t.name} researched. New units are available in future missions.`);renderMenu();});
+ const tree=host.querySelector('#techTreeScroll');
+ const search=host.querySelector('#researchSearch'),era=host.querySelector('#researchEraFilter');
+ const filter=()=>{
+  researchSearch=search.value.trim().toLowerCase();researchEraFilter=era.value;
+  let shown=0;const visibility={};
+  host.querySelectorAll('.tech-node').forEach(node=>{
+   const visible=(researchEraFilter==='All'||node.dataset.era===researchEraFilter)&&(!researchSearch||node.dataset.search.includes(researchSearch));
+   node.classList.toggle('filtered-out',!visible);visibility[node.dataset.research]=visible;if(visible)shown++;
+  });
+  host.querySelectorAll('.tech-tree-links path').forEach(path=>path.classList.toggle('filtered-out',!visibility[path.dataset.from]||!visibility[path.dataset.to]));
+  const count=host.querySelector('#techFilterCount');if(count)count.textContent=`${shown} highlighted of ${TECHS.length} technologies. Faded nodes remain visible so prerequisite paths stay in context.`;
+ };
+ search.addEventListener('input',filter);era.addEventListener('change',filter);filter();
+ function renderDetails(id){
+  const t=techById.get(id),panel=host.querySelector('#researchDetail');if(!t||!panel)return;
+  const st=researchStatus(t),children=TECHS.filter(z=>(z.req||[]).includes(t.id));
+  const reqHtml=t.req.length?t.req.map(req=>{
+   const r=techById.get(req),done=profile.researchedTechs.includes(req);
+   return `<button type="button" class="tech-prereq ${done?'met':'missing'}" data-prereq="${req}"><span class="prereq-mark">${done?'✓':'○'}</span><span><b>${escapeHTML(r?.name||req)}</b><small>${done?'Researched':'Required before this technology'}</small></span><span class="prereq-view">View</span></button>`;
+  }).join(''):'<div class="tech-no-req">No previous technology required. This is a foundation node.</div>';
+  const rewardHtml=t.unlocks.length?t.unlocks.map(id=>`<div class="tech-reward"><span>＋</span>${escapeHTML(TYPES[id]?.name||id)}</div>`).join(''):`<div class="tech-no-req">No direct unit unlock. The effect is described below.</div>`;
+  const nextHtml=children.length?children.map(z=>`<button type="button" class="tech-next" data-nexttech="${z.id}"><span>${escapeHTML(z.name)}</span><small>${escapeHTML(z.era)} · ${z.cost} tech</small></button>`).join(''):'<div class="tech-no-req">No later technology directly requires this node.</div>';
+  let blocker='Ready to research.';
+  if(st.researched)blocker='Already researched. Its effects and unit unlocks are active for future missions.';
+  else if(!st.eraOk)blocker=researchEraRequirement(t);
+  else if(st.missing.length)blocker=`Research ${st.missing.map(id=>techById.get(id)?.name||id).join(' and ')} first. All listed prerequisites are mandatory.`;
+  else if(!st.creditsOk)blocker=`You need ${t.cost-profile.techMoney} more tech credits.`;
+  const buttonLabel=st.researched?'Already researched':!st.eraOk?'Era not unlocked':st.missing.length?'Prerequisites missing':!st.creditsOk?'Not enough tech credits':'Research now';
+  panel.innerHTML=`<div class="research-detail-top"><div class="tiny">TECHNOLOGY DETAILS · ${escapeHTML(t.era||'WW1')}</div><span class="tech-detail-state ${st.researched?'done':st.available?'ready':'locked'}">${escapeHTML(st.label)}</span></div><h2>${escapeHTML(t.name)}</h2><div class="tech-detail-branch">${escapeHTML(t.branch)} branch · Research cost <b>${t.cost} ◆</b></div><p class="tech-detail-description">${escapeHTML(t.desc)}</p>
+  <div class="tech-detail-stats"><div><small>YOUR CREDITS</small><b>${profile.techMoney} ◆</b></div><div><small>PREREQUISITES</small><b>${t.req.length?`${t.req.length} · ALL REQUIRED`:'None'}</b></div><div><small>ERA ACCESS</small><b>${st.eraOk?'Available':`${escapeHTML(t.era)} locked`}</b></div></div>
+  <section class="tech-detail-block"><h3>WHAT THIS UNLOCKS</h3>${rewardHtml}</section>
+  <section class="tech-detail-block"><h3>REQUIRED FIRST <span>ALL REQUIRED</span></h3>${reqHtml}</section>
+  <section class="tech-detail-block"><h3>ERA REQUIREMENT</h3><div class="tech-era-requirement ${st.eraOk?'met':''}"><span>${st.eraOk?'✓':'!'}</span>${escapeHTML(researchEraRequirement(t))}</div></section>
+  <section class="tech-detail-block"><h3>WHAT THIS LEADS TO</h3>${nextHtml}</section>
+  <div class="tech-research-blocker ${st.available?'ready':''}">${escapeHTML(blocker)}</div><button type="button" class="primary tech-research-now" id="researchNow" ${st.available?'':'disabled'}>${buttonLabel}${st.available?` · ${t.cost} ◆`:''}</button>`;
+  panel.querySelector('#researchNow')?.addEventListener('click',()=>researchTechnology(t.id));
+  panel.querySelectorAll('[data-prereq],[data-nexttech]').forEach(btn=>btn.addEventListener('click',()=>{
+   const target=btn.dataset.prereq||btn.dataset.nexttech;
+   researchSearch='';researchEraFilter='All';search.value='';era.value='All';filter();selectTech(target,true);
+  }));
+ }
+ let ignoreNodeClicksUntil=0,pan=null;
+ function selectTech(id,reveal=false){
+  researchSelectedTechId=id;
+  if(reveal){researchSearch='';researchEraFilter='All';search.value='';era.value='All';filter();}
+  host.querySelectorAll('.tech-node').forEach(node=>{const active=node.dataset.research===id;node.classList.toggle('selected',active);node.setAttribute('aria-pressed',String(active));});
+  renderDetails(id);
+  if(reveal){const node=host.querySelector(`[data-research="${CSS.escape(id)}"]`);if(node){tree.scrollTo({left:Math.max(0,node.offsetLeft-tree.clientWidth/2+node.offsetWidth/2),top:Math.max(0,node.offsetTop-tree.clientHeight/2+node.offsetHeight/2),behavior:'smooth'});}}
+ }
+ host.querySelectorAll('[data-research]').forEach(node=>node.addEventListener('click',()=>{if(performance.now()<ignoreNodeClicksUntil)return;selectTech(node.dataset.research,false);}));
+ // Desktop panning: press and hold either mouse button, then drag the research canvas.
+ tree.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='mouse'||(e.button!==0&&e.button!==2))return;
+  pan={id:e.pointerId,x:e.clientX,y:e.clientY,left:tree.scrollLeft,top:tree.scrollTop,active:false,button:e.button};
+  if(e.button===2)e.preventDefault();
+ });
+ tree.addEventListener('pointermove',e=>{
+  if(!pan||e.pointerId!==pan.id)return;
+  const dx=e.clientX-pan.x,dy=e.clientY-pan.y;
+  if(!pan.active&&Math.hypot(dx,dy)>5){pan.active=true;tree.classList.add('panning');try{tree.setPointerCapture(e.pointerId);}catch{}}
+  if(pan.active){tree.scrollLeft=pan.left-dx;tree.scrollTop=pan.top-dy;e.preventDefault();}
+ });
+ const endPan=e=>{if(!pan||e.pointerId!==pan.id)return;if(pan.active)ignoreNodeClicksUntil=performance.now()+80;tree.classList.remove('panning');try{if(tree.hasPointerCapture(e.pointerId))tree.releasePointerCapture(e.pointerId);}catch{}pan=null;};
+ tree.addEventListener('pointerup',endPan);tree.addEventListener('pointercancel',endPan);tree.addEventListener('lostpointercapture',endPan);
+ tree.addEventListener('contextmenu',e=>e.preventDefault());
+ tree.addEventListener('keydown',e=>{let dx=0,dy=0;const step=100;if(e.key==='ArrowLeft')dx=-step;else if(e.key==='ArrowRight')dx=step;else if(e.key==='ArrowUp')dy=-step;else if(e.key==='ArrowDown')dy=step;else if(e.key==='PageUp')dy=-tree.clientHeight*.8;else if(e.key==='PageDown')dy=tree.clientHeight*.8;else if(e.key==='Home'){tree.scrollTo({left:0,top:0});e.preventDefault();return;}else if(e.key==='End'){tree.scrollTo({left:tree.scrollWidth,top:tree.scrollHeight});e.preventDefault();return;}else return;tree.scrollBy({left:dx,top:dy,behavior:'auto'});e.preventDefault();});
+ tree.addEventListener('click',e=>{if(performance.now()<ignoreNodeClicksUntil){e.preventDefault();e.stopPropagation();}},true);
+ selectTech(researchSelectedTechId||defaultTech.id,false);
 }
 function saveProfile(slot){const data={version:2,techMoney:profile.techMoney,researchedTechs:[...profile.researchedTechs],deploymentBonus:profile.deploymentBonus,completedLevels:[...profile.completedLevels],savedAt:Date.now()};try{localStorage.setItem('trenchline_profile_'+slot,JSON.stringify(data));toast(`Campaign profile saved in slot ${slot}. No battlefield state was saved.`);renderMenu();return true;}catch(e){toast('Unable to save in this browser.');return false;}}
 function loadProfile(slot){let data=null;try{data=JSON.parse(localStorage.getItem('trenchline_profile_'+slot)||'null');}catch(e){}if(!data){toast('That save slot is empty or invalid.');return;}profile={...freshProfile(),techMoney:Number(data.techMoney)||0,researchedTechs:Array.isArray(data.researchedTechs)?data.researchedTechs.filter(id=>TECHS.some(t=>t.id===id)):[],deploymentBonus:Number(data.deploymentBonus)||0,completedLevels:Array.isArray(data.completedLevels)?data.completedLevels.filter(id=>CAMPAIGNS.some(c=>c.missions.some(m=>m.id===id))):[]};toast(`Loaded campaign profile from slot ${slot}. Choose a mission to start a fresh battlefield.`);closeModal();showMenu('campaigns');}
